@@ -129,23 +129,5 @@ namespace Redag.Controllers.Admin
 
             return $"/uploads/noticias/{imagen.FileName}";
         }
-
-        // POST: Delete Noticia
-        [HttpPost("Delete")]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var item = await _context.Noticias.FirstOrDefaultAsync(p => p.IdNoticia == id);
-
-            if (item == null)
-            {
-                return NotFound();
-            }
-
-            _context.Noticias.Remove(item);
-            await _context.SaveChangesAsync();
-
-            TempData["Success"] = "Los cambios se efectuaron correctamente.";
-            return RedirectToAction("Index", "MisNoticias");
-        }
     }
 }

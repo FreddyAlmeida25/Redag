@@ -42,6 +42,10 @@ namespace Redag.Models
         public string TituloNoticias { get; set; } = string.Empty;
         public string TituloFooter { get; set; } = string.Empty;
         public string SubTituloFooter { get; set; } = string.Empty;
+        public string BannerNosotros { get; set; } = string.Empty;
+        public string BannerNoticias { get; set; } = string.Empty;
+        public string BannerProyectos { get; set; } = string.Empty;
+        public string BannerContactanos { get; set; } = string.Empty;
         public bool Estado { get; set; } = true; // Default for boolean fields
         public DateTime FechaModificacion { get; set; } = DateTime.UtcNow; // Default to current date/time
 

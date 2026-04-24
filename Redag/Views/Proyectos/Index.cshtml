@@ -1,9 +1,15 @@
 ﻿@model Redag.Models.Inicio
 
+@{
+    var bannerProyectos = string.IsNullOrWhiteSpace(Model?.BannerProyectos)
+        ? "/img/contactanos/banner.png"
+        : Model.BannerProyectos;
+}
+
 <!-- Breadcrumb area start -->
 <section class="bd-breadcrumb-area p-relative fix">
     <!-- breadcrumb background image -->
-    <div class="bd-breadcrumb-bg" data-background="/img/contactanos/banner.png"></div>
+    <div class="bd-breadcrumb-bg" data-background="@bannerProyectos"></div>
     <div class="bd-breadcrumb-wrapper p-relative">
         <div class="container">
             <div class="row justify-content-center">

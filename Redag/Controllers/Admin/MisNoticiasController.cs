@@ -21,5 +21,23 @@ namespace Redag.Controllers.Admin
             var noticias = await _context.Noticias.ToListAsync();
             return View(noticias);
         }
+
+        [HttpPost("Delete")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var noticia = await _context.Noticias.FirstOrDefaultAsync(n => n.IdNoticia == id);
+
+            if (noticia == null)
+            {
+                TempData["Warning"] = "La noticia ya no existe o fue eliminada previamente.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            _context.Noticias.Remove(noticia);
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "La noticia se eliminó correctamente.";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

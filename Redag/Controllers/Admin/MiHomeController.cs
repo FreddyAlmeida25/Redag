@@ -9,6 +9,7 @@ namespace Redag.Controllers.Admin
     [Route("admin/[controller]")]
     public class MiHomeController : Controller
     {
+        private static readonly string[] AllowedImageExtensions = [".jpg", ".jpeg", ".png"];
         private readonly ApplicationDbContext _context;
 
         public MiHomeController(ApplicationDbContext context)
@@ -28,6 +29,89 @@ namespace Redag.Controllers.Admin
             inicio.Propiedades = propiedades;
 
             return View(inicio);
+        }
+
+        [HttpPost("SavePaginasInternas")]
+        public async Task<IActionResult> SavePaginasInternas(
+            IFormFile BannerNosotrosFile,
+            IFormFile BannerNoticiasFile,
+            IFormFile BannerProyectosFile,
+            IFormFile BannerContactanosFile,
+            string? removeBannerTarget)
+        {
+            var inicio = _context.Inicio.FirstOrDefault();
+
+            if (inicio == null)
+            {
+                inicio = new Inicio();
+                _context.Inicio.Add(inicio);
+            }
+
+            if (!string.IsNullOrWhiteSpace(removeBannerTarget))
+            {
+                RemoveInnerBanner(inicio, removeBannerTarget);
+                await _context.SaveChangesAsync();
+
+                TempData["Success"] = "El banner se eliminó correctamente.";
+                return RedirectToAction("Index", new { activeTab = "internas" });
+            }
+
+            if (BannerNosotrosFile != null && BannerNosotrosFile.Length > 0)
+            {
+                var bannerNosotros = await TrySaveInnerBannerAsync(BannerNosotrosFile);
+                if (bannerNosotros == null)
+                {
+                    TempData["Warning"] = "Los banners internos solo aceptan archivos PNG o JPG.";
+                    return RedirectToAction("Index", new { activeTab = "internas" });
+                }
+
+                DeleteInnerBannerFileIfExists(inicio.BannerNosotros);
+                inicio.BannerNosotros = bannerNosotros;
+            }
+
+            if (BannerNoticiasFile != null && BannerNoticiasFile.Length > 0)
+            {
+                var bannerNoticias = await TrySaveInnerBannerAsync(BannerNoticiasFile);
+                if (bannerNoticias == null)
+                {
+                    TempData["Warning"] = "Los banners internos solo aceptan archivos PNG o JPG.";
+                    return RedirectToAction("Index", new { activeTab = "internas" });
+                }
+
+                DeleteInnerBannerFileIfExists(inicio.BannerNoticias);
+                inicio.BannerNoticias = bannerNoticias;
+            }
+
+            if (BannerProyectosFile != null && BannerProyectosFile.Length > 0)
+            {
+                var bannerProyectos = await TrySaveInnerBannerAsync(BannerProyectosFile);
+                if (bannerProyectos == null)
+                {
+                    TempData["Warning"] = "Los banners internos solo aceptan archivos PNG o JPG.";
+                    return RedirectToAction("Index", new { activeTab = "internas" });
+                }
+
+                DeleteInnerBannerFileIfExists(inicio.BannerProyectos);
+                inicio.BannerProyectos = bannerProyectos;
+            }
+
+            if (BannerContactanosFile != null && BannerContactanosFile.Length > 0)
+            {
+                var bannerContactanos = await TrySaveInnerBannerAsync(BannerContactanosFile);
+                if (bannerContactanos == null)
+                {
+                    TempData["Warning"] = "Los banners internos solo aceptan archivos PNG o JPG.";
+                    return RedirectToAction("Index", new { activeTab = "internas" });
+                }
+
+                DeleteInnerBannerFileIfExists(inicio.BannerContactanos);
+                inicio.BannerContactanos = bannerContactanos;
+            }
+
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Los banners internos se actualizaron correctamente.";
+            return RedirectToAction("Index", new { activeTab = "internas" });
         }
 
         [HttpPost("SaveBanner")]
@@ -415,6 +499,86 @@ namespace Redag.Controllers.Admin
 
             TempData["Success"] = "Todas las propiedades principales han sido desactivadas.";
             return RedirectToAction("Index", new { activeTab = "propiedades" });
+        }
+
+        private static bool IsAllowedImage(IFormFile file)
+        {
+            if (file == null || file.Length <= 0)
+            {
+                return false;
+            }
+
+            var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+            return AllowedImageExtensions.Contains(extension);
+        }
+
+        private static async Task<string?> TrySaveInnerBannerAsync(IFormFile file)
+        {
+            if (!IsAllowedImage(file))
+            {
+                return null;
+            }
+
+            var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/banners");
+            if (!Directory.Exists(uploadsFolder))
+            {
+                Directory.CreateDirectory(uploadsFolder);
+            }
+
+            var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+            var fileName = $"{Guid.NewGuid()}{extension}";
+            var filePath = Path.Combine(uploadsFolder, fileName);
+
+            await using var stream = new FileStream(filePath, FileMode.Create);
+            await file.CopyToAsync(stream);
+
+            return $"/uploads/banners/{fileName}";
+        }
+
+        private static void RemoveInnerBanner(Inicio inicio, string bannerTarget)
+        {
+            switch (bannerTarget)
+            {
+                case "Nosotros":
+                    DeleteInnerBannerFileIfExists(inicio.BannerNosotros);
+                    inicio.BannerNosotros = string.Empty;
+                    break;
+                case "Noticias":
+                    DeleteInnerBannerFileIfExists(inicio.BannerNoticias);
+                    inicio.BannerNoticias = string.Empty;
+                    break;
+                case "Proyectos":
+                    DeleteInnerBannerFileIfExists(inicio.BannerProyectos);
+                    inicio.BannerProyectos = string.Empty;
+                    break;
+                case "Contactanos":
+                    DeleteInnerBannerFileIfExists(inicio.BannerContactanos);
+                    inicio.BannerContactanos = string.Empty;
+                    break;
+            }
+        }
+
+        private static void DeleteInnerBannerFileIfExists(string? bannerPath)
+        {
+            if (string.IsNullOrWhiteSpace(bannerPath) ||
+                !bannerPath.StartsWith("/uploads/banners/", StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            var uploadsFolder = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/banners"));
+            var relativePath = bannerPath.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
+            var absolutePath = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", relativePath.Replace($"wwwroot{Path.DirectorySeparatorChar}", string.Empty)));
+
+            if (!absolutePath.StartsWith(uploadsFolder, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            if (System.IO.File.Exists(absolutePath))
+            {
+                System.IO.File.Delete(absolutePath);
+            }
         }
 
     }

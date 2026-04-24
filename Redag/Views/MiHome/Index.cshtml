@@ -35,6 +35,9 @@
                     <button class="nav-link @(activeTab == "nosotros" ? "active" : "")" id="tab2-tab" data-bs-toggle="tab" data-bs-target="#tab2" type="button" role="tab" aria-controls="tab2" aria-selected="@(activeTab == "nosotros")">Nosotros</button>
                 </li>
                 <li class="nav-item" role="presentation">
+                    <button class="nav-link @(activeTab == "internas" ? "active" : "")" id="tab7-tab" data-bs-toggle="tab" data-bs-target="#tab7" type="button" role="tab" aria-controls="tab7" aria-selected="@(activeTab == "internas")">Páginas Internas</button>
+                </li>
+                <li class="nav-item" role="presentation">
                     <button class="nav-link @(activeTab == "destacados" ? "active" : "")" id="tab3-tab" data-bs-toggle="tab" data-bs-target="#tab3" type="button" role="tab" aria-controls="tab3" aria-selected="@(activeTab == "destacados")">Destacados</button>
                 </li>
                 <li class="nav-item" role="presentation">
@@ -58,6 +61,9 @@
                     </div>
                     <div class="tab-pane fade @(activeTab == "nosotros" ? "show active" : "")" id="tab2" role="tabpanel" aria-labelledby="tab2-tab">
                         @Html.Partial("~/Views/MiHome/_nosotros.cshtml", Model)
+                    </div>
+                    <div class="tab-pane fade @(activeTab == "internas" ? "show active" : "")" id="tab7" role="tabpanel" aria-labelledby="tab7-tab">
+                        @Html.Partial("~/Views/MiHome/_internas.cshtml", Model)
                     </div>
                     <div class="tab-pane fade @(activeTab == "destacados" ? "show active" : "")" id="tab3" role="tabpanel" aria-labelledby="tab3-tab">
                         @Html.Partial("~/Views/MiHome/_destacado.cshtml", Model.Propiedades)

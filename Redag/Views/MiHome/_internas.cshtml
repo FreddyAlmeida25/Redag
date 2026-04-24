@@ -1,0 +1,80 @@
+@model Redag.Models.Inicio
+
+@{
+    const string defaultBannerPath = "/img/contactanos/banner.png";
+    var currentBannerNosotros = string.IsNullOrWhiteSpace(Model?.BannerNosotros) ? defaultBannerPath : Model.BannerNosotros;
+    var currentBannerNoticias = string.IsNullOrWhiteSpace(Model?.BannerNoticias) ? defaultBannerPath : Model.BannerNoticias;
+    var currentBannerProyectos = string.IsNullOrWhiteSpace(Model?.BannerProyectos) ? defaultBannerPath : Model.BannerProyectos;
+    var currentBannerContactanos = string.IsNullOrWhiteSpace(Model?.BannerContactanos) ? defaultBannerPath : Model.BannerContactanos;
+}
+
+<form method="post" asp-action="SavePaginasInternas" asp-controller="MiHome" enctype="multipart/form-data">
+    <div class="row gy-20">
+        <h5 class="card-heading-title">Seccion - Paginas internas</h5>
+        <p class="mb-0">PNG/JPG</p>
+
+        <div class="col-lg-6">
+            <div class="form-input-title">
+                <label for="banner-nosotros">Banner Nosotros</label>
+            </div>
+            <div class="form-input">
+                <input type="file" name="BannerNosotrosFile" id="banner-nosotros" class="form-control" accept=".png,.jpg,.jpeg,image/png,image/jpeg">
+            </div>
+            <div class="mt-2">
+                <button type="submit" name="removeBannerTarget" value="Nosotros" class="btn btn-danger btn-sm" formnovalidate>Eliminar</button>
+            </div>
+            <div class="mt-3">
+                <img src="@currentBannerNosotros" alt="Banner Nosotros" style="width: 100%; max-width: 320px; height: auto;">
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="form-input-title">
+                <label for="banner-noticias">Banner Noticias</label>
+            </div>
+            <div class="form-input">
+                <input type="file" name="BannerNoticiasFile" id="banner-noticias" class="form-control" accept=".png,.jpg,.jpeg,image/png,image/jpeg">
+            </div>
+            <div class="mt-2">
+                <button type="submit" name="removeBannerTarget" value="Noticias" class="btn btn-danger btn-sm" formnovalidate>Eliminar</button>
+            </div>
+            <div class="mt-3">
+                <img src="@currentBannerNoticias" alt="Banner Noticias" style="width: 100%; max-width: 320px; height: auto;">
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="form-input-title">
+                <label for="banner-proyectos">Banner Proyectos</label>
+            </div>
+            <div class="form-input">
+                <input type="file" name="BannerProyectosFile" id="banner-proyectos" class="form-control" accept=".png,.jpg,.jpeg,image/png,image/jpeg">
+            </div>
+            <div class="mt-2">
+                <button type="submit" name="removeBannerTarget" value="Proyectos" class="btn btn-danger btn-sm" formnovalidate>Eliminar</button>
+            </div>
+            <div class="mt-3">
+                <img src="@currentBannerProyectos" alt="Banner Proyectos" style="width: 100%; max-width: 320px; height: auto;">
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="form-input-title">
+                <label for="banner-contactanos">Banner Contactanos</label>
+            </div>
+            <div class="form-input">
+                <input type="file" name="BannerContactanosFile" id="banner-contactanos" class="form-control" accept=".png,.jpg,.jpeg,image/png,image/jpeg">
+            </div>
+            <div class="mt-2">
+                <button type="submit" name="removeBannerTarget" value="Contactanos" class="btn btn-danger btn-sm" formnovalidate>Eliminar</button>
+            </div>
+            <div class="mt-3">
+                <img src="@currentBannerContactanos" alt="Banner Contactanos" style="width: 100%; max-width: 320px; height: auto;">
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center m-4">
+        <button type="submit" class="bd-btn btn-style btn-hover-x">Guardar</button>
+    </div>
+</form>
