@@ -1,0 +1,91 @@
+﻿@model IEnumerable<Redag.Models.Propiedad>
+
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="app-content-wrapper">
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card-wrapper">
+                <div class="card-header d-flex justify-content-between mb-4">
+                    <h6 class="card-subtitle">Propiedades</h6>
+                    <a href="@Url.Action("Index", "MisPropiedades")" class="bd-primary-btn btn-style btn-quaternary">Agregar Propiedad</a>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Imagen Principal</th>
+                                <th>Nombre</th>
+                                @* <th>Precio</th> *@
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var propiedad in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @if (propiedad.Images?.Any() == true)
+                                        {
+                                            <img src="@propiedad.Images.FirstOrDefault(i => i.MainImage)?.ImagePath" alt="Imagen Principal" style="width: 100px; height: auto;">
+                                        }
+                                    </td>
+                                    <td>@propiedad.Nombre</td>
+                                    @* <td>@String.Format("{0:C}", propiedad.Precio)</td> *@
+                                    <td>@propiedad.FechaModificacion.ToString("yyyy-MM-dd")</td>
+                                    <td>
+                                        <span class="badge @(propiedad.Estado ? "badge-success" : "badge-danger")">
+                                            @(propiedad.Estado ? "Activo" : "Inactivo")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("Edit", "MisPropiedades", new { id = propiedad.IdPropiedad })" class="bd-primary-btn btn-style bd-success">Editar</a>
+                                        <button class="bd-primary-btn btn-style btn-secondary" data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="@propiedad.IdPropiedad">Eliminar</button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Confirmar Eliminación</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                ¿Está seguro de que desea eliminar esta propiedad?
+            </div>
+            <div class="modal-footer">
+                <form method="post" asp-action="Delete" asp-controller="MisPropiedades">
+                    <input type="hidden" id="deletePropertyId" name="id" value="" />
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Pass the property ID to the modal form
+    document.addEventListener("DOMContentLoaded", () => {
+        const deleteModal = document.getElementById("deleteModal");
+        deleteModal.addEventListener("show.bs.modal", function (event) {
+            const button = event.relatedTarget;
+            const propertyId = button.getAttribute("data-id");
+            document.getElementById("deletePropertyId").value = propertyId;
+        });
+    });
+</script>

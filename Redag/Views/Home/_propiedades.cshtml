@@ -1,0 +1,115 @@
+﻿@model Redag.Models.Inicio
+
+<section class="bd-property-area section-space">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xxl-8 col-xl-6 col-lg-6">
+                <div class="section-title-space section-title-wrapper text-center anim-wrapper animation-style-3">
+                    <span class="section-subtitle uppercase">
+                        <i class="icon-home"></i>
+                        Propiedad
+                    </span>
+                    <h2 class="section-title title-animation">@* @Model.TituloUltimasPropiedades *@Propiedades</h2>
+                </div>
+
+            </div>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-xxl-6 col-xl-5 col-lg-5 wow bdFadeInLeft" data-wow-delay=".3s">
+                @foreach (var item in Model.Propiedades)
+                {
+                    <div class="property-content propertyTabContent">
+                        <h3 class="title">@Html.Raw(item.Nombre)</h3>
+                        <p class="description">
+                            @Html.Raw(item.Descripcion)
+                        </p>
+                        <div class="row">
+                            @{
+                                var leftColumn = new List<string>();
+                                var rightColumn = new List<string>();
+                            }
+                            @if (!string.IsNullOrEmpty(item.Caracteristicas))
+                            {
+                                // Split Caracteristicas into lines and divide into two columns
+                                var caracteristicas = item.Caracteristicas.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+                                leftColumn = caracteristicas.Take(caracteristicas.Length / 2).ToList();
+                                rightColumn = caracteristicas.Skip(caracteristicas.Length / 2).ToList();
+                            }
+
+                            <!-- Left Column -->
+                            <div class="col-xxl-6">
+                                <div class="house-info">
+                                    @foreach (var caracteristica in leftColumn)
+                                    {
+                                        <div class="room">
+                                            <span class="room-title">@caracteristica</span>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+
+                            <!-- Right Column -->
+                            <div class="col-xxl-6">
+                                <div class="house-info">
+                                    @foreach (var caracteristica in rightColumn)
+                                    {
+                                        <div class="room @(rightColumn.First() == caracteristica ? "room-margin-top" : "")">
+                                            <span class="room-title">@caracteristica</span>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="btn-wrap offer-tour-btn">
+                                <a class="bd-btn btn-style btn-hover-x btn-black" href="/Propiedad/@item.IdPropiedad"><i class="fa-regular fa-arrow-right-long"></i>Más Información</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="col-xxl-6 col-xl-7 col-lg-7">
+                <div class="row-custom property-panel wow bdFadeInRight" data-wow-delay=".4s">
+                    @{
+                        int counter = 1; // Counter for numbering
+                        bool isFirstItem = true; // Flag to track the first item
+                    }
+                    @foreach (var item in Model.Propiedades)
+                    {
+                        <div class="col-custom @(isFirstItem ? "active" : "")">
+                            <div class="bd-panel-item">
+                                <div class="bd-panel-content">
+                                    <h6 class="bd-panel-title child-one">@item.Nombre</h6>
+                                    <span>@counter.ToString("D2")</span> <!-- Display counter as 01, 02, etc. -->
+                                </div>
+                            </div>
+                            <div class="bd-panel-item-2">
+                                <div class="bd-panel-content-2">
+                                    <img src="@item.Images.FirstOrDefault(i => i.MainImage)?.ImagePath" alt="image" />
+                                </div>
+                            </div>
+                        </div>
+
+                        // Increment counter
+                        counter++;
+
+                        // Mark the first item as processed
+                        isFirstItem = false;
+                    }
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="bd-property-btn d-flex justify-content-center">
+                    <a class="bd-half-outline-btn" href="/Proyectos"><span class="text">Más Propiedades</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<style>
+    .row-custom.property-panel .bd-panel-title.child-one {
+        transform: rotate(270deg) translate(-335px, -88px) !important;
+    }
+    .row-custom.property-panel .bd-panel-title {
+        width: 220px !important;
+    }
+</style>

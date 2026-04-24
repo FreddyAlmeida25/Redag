@@ -1,0 +1,72 @@
+﻿/* General Toast Styling */
+.toast {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    animation: flicker 0.8s ease; /* Trigger flicker animation on entrance */
+    min-width: 300px;
+    max-width: 400px;
+    border: 1px solid;
+    margin-top: 50px;
+}
+
+/* Success Toast */
+.toast-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+/* Warning Toast */
+.toast-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border-color: #ffeeba;
+}
+
+/* Error Toast */
+.toast-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+/* Info Toast */
+.toast-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border-color: #bee5eb;
+}
+
+/* Default Toast */
+.toast-default {
+    background-color: #f8f9fa;
+    color: #343a40;
+    border-color: #ced4da;
+}
+
+/* Close Button */
+.toast .btn-close {
+    margin-left: auto;
+    font-size: 1.2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #000;
+}
+
+/* Fade-in Animation */
+/*@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+*/

@@ -1,0 +1,74 @@
+﻿@model Redag.Models.Inicio
+
+<!-- Breadcrumb area start -->
+<section class="bd-breadcrumb-area p-relative fix">
+    <!-- breadcrumb background image -->
+    <div class="bd-breadcrumb-bg" data-background="/img/contactanos/banner.png"></div>
+    <div class="bd-breadcrumb-wrapper p-relative">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-10">
+                    <div class="bd-breadcrumb">
+                        <div class="bd-breadcrumb-content text-center" style="margin-top:100px;">
+                            <h1 class="bd-breadcrumb-title">Noticia</h1>
+                            <div class="bd-breadcrumb-list">
+                                <span><a href="/"><i class="icon-home"></i>Inicio</a></span>
+                                <span>Noticia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb area end -->
+<!-- Postbox area start -->
+<section class="bd-blog-details-area section-space">
+    <div class="container">
+        <div class="row gy-50">
+            <div class="col-xxl-8 col-lg-8">
+                <div class="bd-postbox-details-main-wrapper">
+                    <div class="bd-postbox-details-thumb">
+                        <img src="@Model.Noticia.Imagen" alt="no se encontro">
+                    </div>
+                    <div class="bd-postbox-details-content">
+                        @Html.Raw(Model.Noticia.Detalle)
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-4">
+                <div class="bd-sidebar-wrapper bd-sidebar-sticky">
+                    <!-- latest post start -->
+                    <div class="sidebar-widget mb-35">
+                        <h3 class="sidebar-widget-title">Últimas Publicaciones</h3>
+                        <div class="sidebar-widget-content">
+                            <div class="sidebar-blog-item-wrapper">
+                                @foreach (var item in Model.Noticias)
+                                {
+                                    <div class="sidebar-blog-item d-flex align-items-center">
+                                        <div class="sidebar-blog-thumb">
+                                            <a href="/Noticia/@item.IdNoticia">
+                                                <img src="@item.Imagen" alt="image">
+                                            </a>
+                                        </div>
+                                        <div class="sidebar-blog-content">
+                                            <div class="sidebar-blog-meta">
+                                                <span>@item.Fecha</span>
+                                            </div>
+                                            <h3 class="sidebar-blog-title">
+                                                <a href="/Noticia/@item.IdNoticia">@item.Titulo</a>
+                                            </h3>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <!-- latest post end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Postbox area end -->

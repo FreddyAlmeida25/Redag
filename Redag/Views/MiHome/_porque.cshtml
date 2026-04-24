@@ -1,0 +1,51 @@
+﻿@model Redag.Models.Inicio
+
+<form method="post" asp-action="SavePorque" asp-controller="MiHome" enctype="multipart/form-data">
+    <div class="row gy-20">
+        <h5 class="card-heading-title">Sección - Sobre Nosotros</h5>
+
+        <!-- Título -->
+        <div class="col-lg-12">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="porque-titulo">Titulo<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <input name="TituloPorqueElegirnos" id="porque-titulo" type="text" value="@Model?.TituloPorqueElegirnos" class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <!-- Detalle -->
+        <div class="mb-20">
+            <div class="form-input-title">
+                <label for="porque-detalle">Detalle</label>
+            </div>
+            <div class="form-input">
+                <textarea name="DetallePorqueElegirnos" id="porque-detalle" cols="30" rows="10" class="form-control tinymce_simple_textarea">@Model?.DetallePorqueElegirnos</textarea>
+            </div>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="mb-20">
+            <div class="form-input-title">
+                <label for="image-upload-porque">Subir Imagen</label>
+            </div>
+            <div class="form-input">
+                <input type="file" name="ImageFile" id="image-upload-porque" class="form-control">
+            </div>
+            <!-- Image Preview -->
+            @if (!string.IsNullOrEmpty(Model?.ImagenPorque) && (Model.ImagenPorque.EndsWith(".jpg") || Model.ImagenPorque.EndsWith(".jpeg") || Model.ImagenPorque.EndsWith(".png") || Model.ImagenPorque.EndsWith(".gif")))
+            {
+                <div class="mt-3">
+                    <img src="@Model.ImagenPorque" alt="Imagen" style="width: 100%; max-width: 300px; height: auto;">
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="d-flex justify-content-center m-4">
+        <button type="submit" class="bd-btn btn-style btn-hover-x">Guardar</button>
+    </div>
+</form>

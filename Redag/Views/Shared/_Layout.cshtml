@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redag</title>
+    <meta name="description" content="Descubre una amplia gama de propiedades únicas adaptadas a tus gustos y necesidades. Nuestro portal te conecta con opciones exclusivas para que encuentres tu próximo hogar con facilidad y confianza, todo en un solo lugar." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Redag" />
+    <meta property="og:description" content="Descubre una amplia gama de propiedades únicas adaptadas a tus gustos y necesidades. Nuestro portal te conecta con opciones exclusivas para que encuentres tu próximo hogar con facilidad y confianza, todo en un solo lugar." />
+    <meta property="og:image" content="https://redag.com.ec//img/logo2.png" />
+    <meta property="og:url" content="https://redag.com.ec/" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    @* <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Redag.styles.css" asp-append-version="true" /> *@
+
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Home Redag</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="~/images/favicon.svg">
+    <!-- CSS here -->
+    <link rel="stylesheet" href="~/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/vendor/animate.min.css">
+    <link rel="stylesheet" href="~/css/plugins/swiper.min.css">
+    <link rel="stylesheet" href="~/css/plugins/chosen.min.css">
+    <link rel="stylesheet" href="~/css/plugins/nouislider.min.css">
+    <link rel="stylesheet" href="~/css/vendor/magnific-popup.css">
+    <link rel="stylesheet" href="~/css/vendor/fontawesome-pro.css">
+    <link rel="stylesheet" href="~/css/vendor/icomoon.css">
+    <link rel="stylesheet" href="~/css/vendor/spacing.css">
+    <link rel="stylesheet" href="~/css/main.css">
+    <style>
+        .demo-banner-bg::before {
+            background-color: transparent !important;
+        }
+    </style>
+</head>
+@* <body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Redag</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2024 - Redag - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body> *@
+<body>
+
+    <!-- Pre loader start -->
+    <div class="preloader">
+        <div class='loader'>
+            <div class='circle'></div>
+            <div class='circle'></div>
+            <div class='circle'></div>
+            <div class='circle'></div>
+            <div class='circle'></div>
+        </div>
+    </div>
+    <!-- Pre loader end -->
+    <!-- Cursor Animation -->
+    <div class="cursor1"></div>
+
+    <!-- Back to top start -->
+
+    <a href="#" data-target="html" class="back-to-target back-to-top">
+        <span class="back-to-top-text">Subir</span>
+        <span class="back-to-top-wrapper"><span class="back-to-top-inner" style="width: 4.05654%;"></span></span>
+    </a>
+
+    <!-- Back to top end -->
+    <!-- Offcanvas area start -->
+    <div class="fix">
+        <div class="offcanvas-area">
+            <div class="offcanvas-wrapper">
+                <div class="offcanvas-content">
+                    <div class="offcanvas-top d-flex justify-content-between align-items-center mb-25">
+                        <div class="offcanvas-logo">
+                            <a href="/">
+                                <img src="~/images/logo/logo-black.svg" alt="logo not found">
+                            </a>
+                        </div>
+                        <div class="offcanvas-close">
+                            <button class="offcanvas-close-icon animation--flip">
+                                <span class="offcanvas-m-lines">
+                                    <span class="offcanvas-m-line line--1"></span><span class="offcanvas-m-line line--2"></span><span class="offcanvas-m-line line--3"></span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="offcanvas-search mb-0">
+                        <form action="#">
+                            <input type="text" name="offcanvasSearch" placeholder="Search here">
+                            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </form>
+                    </div>
+                    <div class="mobile-menu fix mb-25"></div>
+                    <div class="offcanvas-about d-none d-lg-block mb-25">
+                        <h4 class="offcanvas-title-meta">Nosotros</h4>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
+                            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+                        </p>
+                    </div>
+                    <div class="offcanvas-contact mb-25">
+                        <h4 class="offcanvas-title-meta">Contacto</h4>
+                        <ul>
+                            <li class="d-flex align-items-center gap-10">
+                                <div class="offcanvas-contact-icon">
+                                    <a target="_blank" href="#">
+                                        <i class="fal fa-map-marker-alt"></i>
+                                    </a>
+                                </div>
+                                <div class="offcanvas-contact-text">
+                                    <a target="_blank" href="#">123 Torre A</a>
+                                </div>
+                            </li>
+                            <li class="d-flex align-items-center gap-10">
+                                <div class="offcanvas-contact-icon">
+                                    <a href="tel:+123456789"><i class="far fa-phone"></i></a>
+                                </div>
+                                <div class="offcanvas-contact-text">
+                                    <a href="tel:+123456789">+123456789</a>
+                                </div>
+                            </li>
+                            <li class="d-flex align-items-center gap-10">
+                                <div class="offcanvas-contact-icon">
+                                    <a href="mailto:support@redag.com.ec"><i class="fal fa-envelope"></i></a>
+                                </div>
+                                <div class="offcanvas-contact-text">
+                                    <a href="mailto:support@redag.com.ec">support@redag.com</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="offcanvas-btn mb-25">
+                        <h4 class="offcanvas-title-meta">Account</h4>
+                        <div class="header-btn-wrap gap-10">
+                            <a class="bd-btn btn-style text-btn" href="sign-in.html">Ingresar</a>
+                            <a class="bd-btn btn-style text-btn" href="contact.html">Iniciar</a>
+                        </div>
+                    </div>
+                    <div class="offcanvas-social">
+                        <h4 class="offcanvas-title-meta">Subscribete</h4>
+                        <ul>
+                            <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                            <li><a href="#"><i class="fab fa-youtube"></i></a></li>
+                            <li><a href="#"><i class="fab fa-linkedin"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="offcanvas-overlay"></div>
+    <div class="offcanvas-overlay-white"></div>
+    <!-- Offcanvas area start -->
+    <!-- Header area start -->
+    <header>
+        @Html.Partial("Menu/_Additional.cshtml")
+    </header>
+    <!-- Header area end -->
+    <!-- Body main wrapper start -->
+    <main>
+
+        @RenderBody()
+
+    </main>
+    <!-- Body main wrapper end -->
+
+    <!-- Footer area start -->
+    @Html.Partial("~/Views/Shared/_footer.cshtml")
+    <!-- Footer area end -->
+    <!-- Loading Backdrop -->
+    <div id="formLoadingBackdrop" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;">
+        <div class="spinner-border text-light" style="width: 4rem; height: 4rem;" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+    </div>
+    <!-- JS here -->
+    <script src="~/js/vendor/ImageChange.js"></script>
+    <script src="~/js/vendor/jquery-3.7.1.min.js"></script>
+    <script src="~/js/plugins/waypoints.min.js"></script>
+    <script src="~/js/vendor/bootstrap.bundle.min.js"></script>
+    <script src="~/js/plugins/meanmenu.min.js"></script>
+    <script src="~/js/plugins/swiper.min.js"></script>
+    <script src="~/js/plugins/wow.js"></script>
+    <script src="~/js/vendor/magnific-popup.min.js"></script>
+    <script src="~/js/vendor/isotope.pkgd.min.js"></script>
+    <script src="~/js/vendor/imagesloaded.pkgd.min.js"></script>
+    <script src="~/js/vendor/purecounter.js"></script>
+    <script src="~/js/plugins/nouislider.min.js"></script>
+    <script src="~/js/plugins/nice-select.min.js"></script>
+    <script src="~/js/plugins/ScrollTrigger.min.js"></script>
+    <script src="~/js/plugins/SplitText.min.js"></script>
+    <script src="~/js/plugins/gsap.min.js"></script>
+    <script src="~/js/plugins/bd-cursor.js"></script>
+    <script src="~/js/plugins/jarallax.min.js"></script>
+    <script src="~/js/plugins/dropzone.min.js"></script>
+    <script src="~/js/plugins/tinymce.min.js"></script>
+    <script src="~/js/vendor/ajax-form.js"></script>
+    <script src="~/js/main.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

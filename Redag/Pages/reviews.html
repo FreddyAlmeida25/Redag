@@ -1,0 +1,353 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Reviews</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.svg">
+    <!-- CSS here -->
+    <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/vendor/animate.min.css">
+    <link rel="stylesheet" href="assets/css/plugins/swiper.min.css">
+    <link rel="stylesheet" href="assets/css/plugins/slick.css">
+    <link rel="stylesheet" href="assets/css/plugins/chosen.min.css">
+    <link rel="stylesheet" href="assets/css/plugins/nouislider.min.css">
+    <link rel="stylesheet" href="assets/css/plugins/dropzone.min.css">
+    <link rel="stylesheet" href="assets/css/vendor/magnific-popup.css">
+    <link rel="stylesheet" href="assets/css/vendor/fontawesome-pro.css">
+    <link rel="stylesheet" href="assets/css/vendor/icomoon.css">
+    <link rel="stylesheet" href="assets/css/vendor/spacing.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+
+    <!-- Pre loader start -->
+    <div class="preloader">
+        <div class='loader'>
+            <div class='circle'></div>
+            <div class='circle'></div>
+            <div class='circle'></div>
+            <div class='circle'></div>
+            <div class='circle'></div>
+        </div>
+    </div>
+    <!-- Pre loader end -->
+
+    <!-- Cursor Animation -->
+    <div class="cursor1"></div>
+
+    <!-- Body main wrapper start -->
+    <div class="app-page-body">
+
+        <!-- app header start -->
+        <header class="app-header">
+            <div class="app-header-inner">
+                <div class="app-header-left">
+                    <div class="reallow-toggle-btn">
+                        <a id="sidebarActive" class="app-header-toggle" href="javascript:void(0)">
+                            <div class="bar-icon">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </a>
+                    </div>
+                    <h3 class="app-header-title d-none d-sm-block">Hello Jhon</h3>
+                </div>
+                <div class="app-header-right">
+                    <div class="app-header-input p-relative d-none d-xl-block">
+                        <div class="form-input">
+                            <input type="text" placeholder="Search Here . . .">
+                        </div>
+                        <button><i class="fa-sharp fa-light fa-magnifying-glass"></i></button>
+                    </div>
+                    <div class="app-header-admin p-relative">
+                        <div class="dropdown">
+                            <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="admin-wrapper">
+                            <span class="admin-thumb">
+                                <img class="avatar-sm" src="assets/images/agent/agent-01.png" alt="image">
+                            </span>
+                                <span class="admin-meta">
+                                <span class="admin-meta-name">Jhon Smith</span>
+                                <span class="status">online</span>
+                                </span>
+                                </span>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- app header end -->
+
+        <!-- app-sidebar start -->
+        <div class="reallow-sidebar">
+            <div class="sidebar-logo-wrap d-flex justify-content-between align-items-center">
+                <div class="logo-details">
+                    <a href="index.html">
+                        <img src="assets/images/logo/logo-black.svg" alt="logo not found">
+                    </a>
+                </div>
+            </div>
+            <div class="reallow-sidebar-inner">
+                <div class="sidebar-nav">
+                    <ul>
+                        <li><a href="dashboard.html"><span><i class="fa-sharp fa-light fa-table-columns"></i></span>Dashboard</a></li>
+                        <li><a href="my-property.html"><span><i class="fa-sharp fa-light fa-house-building"></i></span>My Property</a></li>
+                        <li><a href="my-property-card.html"><span><i class="fa-sharp fa-light fa-building"></i></span>Property Card</a></li>
+                        <li><a href="property-add.html"><span><i class="fa-sharp fa-light fa-building-circle-arrow-right"></i></span>Add Property</a></li>
+                        <li><a href="property-edit.html"><span><i class="fa-sharp fa-light fa-building-circle-exclamation"></i></span>Property Edit</a></li>
+                        <li><a href="app-invoice.html"><span><i class="fa-sharp fa-light fa-file-lines"></i></span>Invoices List</a></li>
+                        <li><a href="app-invoice-preview.html"><span><i class="fa-sharp fa-light fa-receipt"></i></span>Invoices Preview</a></li>
+                        <li><a href="favorite.html"><span><i class="fa-sharp fa-light fa-bookmark"></i></span>Favorites</a></li>
+                        <li><a href="reviews.html"><span><i class="fa-sharp fa-light fa-message-lines"></i></span>Reviews</a></li>
+                        <li><a href="profile.html"><span><i class="fa-sharp fa-light fa-user"></i></span>Profile</a></li>
+                        <li><a href="index.html"><span><i class="fa-sharp fa-light fa-backward"></i></span>Log Out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="app-offcanvas-overlay"></div>
+        <!-- app-sidebar end -->
+
+        <!-- app body content start -->
+        <div class="app-content-wrapper">
+            <div class="row justify-content-center">
+                <div class="col-xl-8">
+                    <div class="card-wrapper">
+                        <div class="card-header d-flex align-items-center justify-content-between mb-30">
+                            <div class="card-title-wrap">
+                                <h6 class="card-subtitle">Reviews</h6>
+                            </div>
+                            <div class="card-dropdown">
+                                <div class="dropdown">
+                                    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">Action</a></li>
+                                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-wrapper">
+                            <div class="client-review">
+                                <img src="assets/images/agent/agent-02.png" alt="" class="rounded-circle reviewer-avatar">
+                                <div class="review-content">
+                                    <div class="d-sm-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="reviewer-name">Michael Nguyen</h6>
+                                            <span class="review-date fs-16">17 June, 2024</span>
+                                        </div>
+                                        <ul class="review-rating style-none d-flex xs-mt-10">
+                                            <li><span class="mr-5">(4.9 Rating)</span> </li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                        </ul>
+                                    </div>
+                                    <p class="review-description">“The team at Reallow exceeded our expectations. Their
+                                        commitment to finding the perfect property was evident throughout the process. Highly
+                                        professional and reliable!”</p>
+                                    <ul class="review-gallery style-none d-flex">
+                                        <li><a href="assets/images/property/property-thumb-01.png" class="popup-image
+                                    d-block"><img src="assets/images/property/property-thumb-01.png" alt=""></a></li>
+                                        <li><a href="assets/images/property/property-thumb-02.png" class="popup-image d-block"><img src="assets/images/property/property-thumb-02.png" alt=""></a></li>
+                                        <li><a href="assets/images/property/property-thumb-03.png" class="popup-image d-block"><img src="assets/images/property/property-thumb-03.png" alt=""></a></li>
+                                    </ul>
+                                    <div class="d-flex review-button">
+                                        <a href="#" class="me-5"><i class="fa-sharp fa-regular fa-thumbs-up"></i>
+                                            <span>Helpful</span></a>
+                                        <a href="#" class="me-5"><i class="fa-sharp fa-regular fa-flag-swallowtail"></i>
+                                            <span>Favorite</span></a>
+                                        <a href="#"><i class="fa-sharp fa-regular fa-reply"></i> <span>Reply</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="client-review">
+                                <img src="assets/images/agent/agent-01.png" alt="" class="rounded-circle reviewer-avatar">
+                                <div class="review-content">
+                                    <div class="d-sm-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="reviewer-name">Emily Parker</h6>
+                                            <span class="review-date fs-16">13 June, 2024</span>
+                                        </div>
+                                        <ul class="review-rating style-none d-flex xs-mt-10">
+                                            <li><span class="mr-5">(5.0 Rating)</span> </li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                        </ul>
+                                    </div>
+                                    <p class="review-description">“Reallow's dedication and attention to detail made all the
+                                        difference. Their market insight and personalized service helped us secure our ideal home
+                                        effortlessly.”</p>
+                                    <div class="d-flex review-button">
+                                        <a href="#" class="me-5"><i class="fa-sharp fa-regular fa-thumbs-up"></i>
+                                            <span>Helpful</span></a>
+                                        <a href="#" class="me-5"><i class="fa-sharp fa-regular fa-flag-swallowtail"></i>
+                                            <span>Favorite</span></a>
+                                        <a href="#"><i class="fa-sharp fa-regular fa-reply"></i> <span>Reply</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="client-review">
+                                <img src="assets/images/agent/agent-04.png" alt="" class="rounded-circle reviewer-avatar">
+                                <div class="review-content">
+                                    <div class="d-sm-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="reviewer-name">Sarah Johnson</h6>
+                                            <span class="review-date fs-16">10 June, 2024</span>
+                                        </div>
+                                        <ul class="review-rating style-none d-flex xs-mt-10">
+                                            <li><span class="mr-5">(5.0 Ratings)</span> </li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                        </ul>
+                                    </div>
+                                    <p class="review-description">“Choosing Reallow was the best decision we made. Their expert
+                                        team provided invaluable advice and support, making our home-buying journey smooth and
+                                        successful.”</p>
+                                    <div class="d-flex review-button">
+                                        <a href="#" class="me-5"><i class="fa-sharp fa-regular fa-thumbs-up"></i>
+                                            <span>Helpful</span></a>
+                                        <a href="#" class="me-5"><i class="fa-sharp fa-regular fa-flag-swallowtail"></i>
+                                            <span>Favorite</span></a>
+                                        <a href="#"><i class="fa-sharp fa-regular fa-reply"></i> <span>Reply</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="client-review">
+                                <img src="assets/images/agent/agent-06.png" alt="" class="rounded-circle reviewer-avatar">
+                                <div class="review-content">
+                                    <div class="d-sm-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="reviewer-name">Mazharul Islam</h6>
+                                            <span class="review-date fs-16">9 June, 2024</span>
+                                        </div>
+                                        <ul class="review-rating style-none d-flex xs-mt-10">
+                                            <li><span class="mr-5">(3.9 Rating)</span> </li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                            <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                        </ul>
+                                    </div>
+                                    <p class="review-description">“Reallow's professionalism and market expertise are unmatched.
+                                        They guided us every step of the way, ensuring we found the perfect home. Highly recommend
+                                        them!”</p>
+                                    <div class="d-flex review-button">
+                                        <a href="#" class="me-5"><i class="fa-sharp fa-regular fa-thumbs-up"></i>
+                                            <span>Helpful</span></a>
+                                        <a href="#" class="me-5"><i class="fa-sharp fa-regular fa-flag-swallowtail"></i>
+                                            <span>Favorite</span></a>
+                                        <a href="#"><i class="fa-sharp fa-regular fa-reply"></i> <span>Reply</span></a>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="pagination__wrapper mt-30">
+                                <div class="basic-pagination">
+                                    <nav>
+                                        <ul>
+                                            <li>
+                                                <a href="#">
+                                                    <i class="fa-regular fa-arrow-left"></i>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="#">1</a>
+                                            </li>
+                                            <li>
+                                                <a class="current" href="#">2</a>
+                                            </li>
+                                            <li>
+                                                <a href="#">3</a>
+                                            </li>
+                                            <li>
+                                                <a href="#">
+                                                    <i class="fa-regular fa-arrow-right"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- app body content end -->
+
+        <!-- footer area start -->
+        <footer class="footer">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card__footer d-flex justify-content-center">
+                        <p>Copyright © <span id="year">2024</span> <span class="text-black">Reallow.</span> Designed with by
+                            <a href="https://themeforest.net/user/bdevs" target="_blank">Bdevs</a> All rights reserved
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- footer area end -->
+    </div>
+    <!-- Body main wrapper end -->
+
+    <!-- Backtotop start -->
+    <a href="#" data-target="html" class="back-to-target back-to-top">
+        <span class="back-to-top-text">back top</span>
+        <span class="back-to-top-wrapper"><span class="back-to-top-inner" style="width: 4.05654%;"></span></span>
+    </a>
+    <!-- Backtotop end -->
+
+    <!-- JS here -->
+    <script src="assets/js/vendor/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/plugins/waypoints.min.js"></script>
+    <script src="assets/js/vendor/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/plugins/meanmenu.min.js"></script>
+    <script src="assets/js/plugins/swiper.min.js"></script>
+    <script src="assets/js/plugins/slick.min.js"></script>
+    <script src="assets/js/plugins/wow.js"></script>
+    <script src="assets/js/vendor/magnific-popup.min.js"></script>
+    <script src="assets/js/vendor/isotope.pkgd.min.js"></script>
+    <script src="assets/js/vendor/imagesloaded.pkgd.min.js"></script>
+    <script src="assets/js/vendor/purecounter.js"></script>
+    <script src="assets/js/plugins/nouislider.min.js"></script>
+    <script src="assets/js/plugins/nice-select.min.js"></script>
+    <script src="assets/js/plugins/ScrollTrigger.min.js"></script>
+    <script src="assets/js/plugins/SplitText.min.js"></script>
+    <script src="assets/js/plugins/gsap.min.js"></script>
+    <script src="assets/js/plugins/bd-cursor.js"></script>
+    <script src="assets/js/plugins/jarallax.min.js"></script>
+    <script src="assets/js/plugins/dropzone.min.js"></script>
+    <script src="assets/js/plugins/tinymce.min.js"></script>
+    <script src="assets/js/plugins/apexcharts.min.js"></script>
+    <script src="assets/js/vendor/ajax-form.js"></script>
+    <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

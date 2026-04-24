@@ -1,0 +1,63 @@
+﻿@model Redag.Models.Inicio
+
+<form method="post" asp-action="SaveNosotros" asp-controller="MiHome" enctype="multipart/form-data">
+    <div class="row gy-20">
+        <h5 class="card-heading-title">Sección - Sobre Nosotros</h5>
+
+        <!-- Título -->
+        <div class="col-lg-12">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="nosotros-titulo">Titulo<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <input name="TituloSobreNosotros" id="nosotros-titulo" type="text" value="@Model?.TituloSobreNosotros" class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <!-- Detalle -->
+        <div class="mb-20">
+            <div class="form-input-title">
+                <label for="nosotros-detalle">Detalle</label>
+            </div>
+            <div class="form-input">
+                <textarea name="DetalleSobreNosotros" id="nosotros-detalle" cols="30" rows="10" class="form-control tinymce_simple_textarea">@Model?.DetalleSobreNosotros</textarea>
+            </div>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="mb-20">
+            <div class="form-input-title">
+                <label for="image-upload-nosotros">Subir Imagen</label>
+            </div>
+            <div class="form-input">
+                <input type="file" name="ImageFile" id="image-upload-nosotros" class="form-control">
+            </div>
+            <!-- Image Preview -->
+            @if (!string.IsNullOrEmpty(Model?.ImagenSobreNosotros) && (Model.ImagenSobreNosotros.EndsWith(".jpg") || Model.ImagenSobreNosotros.EndsWith(".jpeg") || Model.ImagenSobreNosotros.EndsWith(".png") || Model.ImagenSobreNosotros.EndsWith(".gif")))
+            {
+                <div class="mt-3">
+                    <img src="@Model.ImagenSobreNosotros" alt="Imagen" style="width: 100%; max-width: 300px; height: auto;">
+                </div>
+            }
+        </div>
+
+        <!-- Video Link -->
+        <div class="col-lg-12">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="VideoSobreNosotros">Video URL<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <input name="VideoSobreNosotros" id="VideoSobreNosotros" type="text" value="@Model?.VideoSobreNosotros" class="form-control">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="d-flex justify-content-center m-4">
+        <button type="submit" class="bd-btn btn-style btn-hover-x">Guardar</button>
+    </div>
+</form>

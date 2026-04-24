@@ -1,0 +1,111 @@
+﻿<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Administrador</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="shortcut icon" type="image/x-icon" href="~/images/favicon.svg">
+    <!-- CSS here -->
+    <link rel="stylesheet" href="~/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/vendor/animate.min.css">
+    <link rel="stylesheet" href="~/css/plugins/swiper.min.css">
+    <link rel="stylesheet" href="~/css/plugins/slick.css">
+    <link rel="stylesheet" href="~/css/plugins/chosen.min.css">
+    <link rel="stylesheet" href="~/css/plugins/nouislider.min.css">
+    <link rel="stylesheet" href="~/css/plugins/dropzone.min.css">
+    <link rel="stylesheet" href="~/css/vendor/magnific-popup.css">
+    <link rel="stylesheet" href="~/css/vendor/fontawesome-pro.css">
+    <link rel="stylesheet" href="~/css/vendor/icomoon.css">
+    <link rel="stylesheet" href="~/css/vendor/spacing.css">
+    <link rel="stylesheet" href="~/css/main.css">
+    <link href="~/css/extras/toast.css" rel="stylesheet" />
+
+    <!-- JS here -->
+    <script src="~/js/vendor/jquery-3.7.1.min.js"></script>
+    
+</head>
+
+<body>
+
+    <!-- Pre loader start -->
+    <div class="preloaderOLD">
+        <div class='loader'>
+            <div class='circle'></div>
+            <div class='circle'></div>
+            <div class='circle'></div>
+            <div class='circle'></div>
+            <div class='circle'></div>
+        </div>
+    </div>
+    <!-- Pre loader end -->
+    <!-- Cursor Animation -->
+    <div class="cursor1"></div>
+
+    <!-- Body main wrapper start -->
+    <div class="app-page-body">
+
+        <!-- app header start -->
+        @Html.Partial("Admin/_Header.cshtml")
+        <!-- app header end -->
+        <!-- app-sidebar start -->
+        @Html.Partial("Admin/_Menu.cshtml")
+        <!-- app-sidebar end -->
+        <!-- app body content start -->
+        <!-- app body content start -->
+        @RenderBody()
+        <!-- app body content end -->
+        <!-- app body content end -->
+        <!-- Error Toast -->        
+        @Html.Partial("Admin/_Toast.cshtml")
+        <!-- footer area start -->
+        <footer class="footer">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card__footer d-flex justify-content-center">
+                        <p>
+                            Copyright © <span id="year">2024</span> Desarrollado por
+                            <a href="#" target="_blank"><span class="text-black">Redag</span></a> Todos los derechos reservados
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- footer area end -->
+    </div>
+    <!-- Body main wrapper end -->
+    <!-- Backtotop start -->
+    <a href="#" data-target="html" class="back-to-target back-to-top">
+        <span class="back-to-top-text">back top</span>
+        <span class="back-to-top-wrapper"><span class="back-to-top-inner" style="width: 4.05654%;"></span></span>
+    </a>
+    <!-- Backtotop end -->
+    
+    <script src="~/js/plugins/waypoints.min.js"></script>
+    <script src="~/js/vendor/bootstrap.bundle.min.js"></script>
+    <script src="~/js/plugins/meanmenu.min.js"></script>
+    <script src="~/js/plugins/swiper.min.js"></script>
+    <script src="~/js/plugins/slick.min.js"></script>
+    <script src="~/js/plugins/wow.js"></script>
+    <script src="~/js/vendor/magnific-popup.min.js"></script>
+    <script src="~/js/vendor/isotope.pkgd.min.js"></script>
+    <script src="~/js/vendor/imagesloaded.pkgd.min.js"></script>
+    <script src="~/js/vendor/purecounter.js"></script>
+    <script src="~/js/plugins/nouislider.min.js"></script>
+    <script src="~/js/plugins/nice-select.min.js"></script>
+    <script src="~/js/plugins/ScrollTrigger.min.js"></script>
+    <script src="~/js/plugins/SplitText.min.js"></script>
+    <script src="~/js/plugins/gsap.min.js"></script>
+    <script src="~/js/plugins/bd-cursor.js"></script>
+    <script src="~/js/plugins/jarallax.min.js"></script>
+    <script src="~/js/plugins/dropzone.min.js"></script>
+    <script src="~/js/plugins/tinymce.min.js"></script>
+    <script src="~/js/plugins/apexcharts.min.js"></script>
+    <script src="~/js/vendor/ajax-form.js"></script>
+    <script src="~/js/main.js"></script>
+</body>
+
+</html>

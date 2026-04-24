@@ -1,0 +1,73 @@
+﻿@model IEnumerable<Redag.Models.Propiedad>
+
+<form method="post" asp-action="UnselectAllDestacado" asp-controller="MiHome">
+    <div class="d-flex justify-content-between mb-3">
+        <h5>Destacados</h5>
+        <button type="submit" class="bd-primary-btn btn-style has-arrow is-bg btn-quaternary">Desmarcar Todas</button>
+    </div>
+</form>
+
+<div class="row">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+        <div class="card-wrapper">
+            <div class="card-body">
+                <div class="property-table-wrapper">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Imagen</th>
+                                    <th>Descripcion</th>
+                                    <th>Accion</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var propiedad in Model)
+                                {
+                                    <tr class="table-custom">
+                                        <td style="width: 280px;">
+                                            <div class="property-thumb-wrapper">
+                                                <div class="property-thumb image-hover-effect-two position-relative">
+                                                    <img src="@propiedad.Images.FirstOrDefault(i => i.MainImage)?.ImagePath" alt="image" style="width: 30%; height: auto;">
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="property-title-box d-flex align-items-center gap-10">
+                                                <div>
+                                                    <h3 class="property-title underline"><a href="#">@propiedad.Nombre</a></h3>
+                                                    <div class="property-info-box mb-5">
+                                                        <div class="bd-meta">
+                                                            <div class="meta-item">
+                                                                <span class="icon"><i class="fa-regular fa-bed-front"></i></span><span class="title">@propiedad.NumeroDormitorios</span>
+                                                            </div>
+                                                            <div class="meta-item">
+                                                                <span class="icon"><i class="fa-duotone fa-shower"></i></span><span class="title">@propiedad.NumeroBanos</span>
+                                                            </div>
+                                                            <div class="meta-item">
+                                                                <span class="icon"><i class="fa-regular fa-arrows-maximize"></i></span><span class="title">@propiedad.Dimensiones</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <p class="property-location">@propiedad.Ciudad, @propiedad.Pais</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <form method="post" asp-action="ToggleDestacado" asp-controller="MiHome">
+                                                <input type="hidden" name="id" value="@propiedad.IdPropiedad" />
+                                                <button type="submit" class="bd-primary-btn btn-style @(propiedad.Home_Destacado ? "bd-success" : "btn-secondary" )">
+                                                    @(propiedad.Home_Destacado ? "Activo" : "Seleccionar")
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

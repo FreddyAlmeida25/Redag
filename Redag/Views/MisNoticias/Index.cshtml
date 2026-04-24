@@ -1,0 +1,167 @@
+﻿@model IEnumerable<Redag.Models.Noticia>
+
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="app-content-wrapper">
+    <div class="row">                
+        <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+            <div class="card-wrapper">
+                <div class="card-header d-flex justify-content-between mb-4">
+                    <h6 class="card-subtitle">Noticias</h6>
+                    <a href="@Url.Action("Index", "MiNoticia")" class="bd-primary-btn btn-style btn-quaternary">Agregar Noticia</a>
+                </div>
+                <div class="card-body">
+                    <div class="property-table-wrapper">
+                        <div class="table-responsive">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Imagen</th>
+                                        <th>Descripcion</th>
+                                        <th>Fecha</th>
+                                        <th>Accion</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var noticia in Model)
+                                    {
+                                        <tr class="table-custom">
+                                            <td style="width: 280px;">
+                                                <div class="property-thumb-wrapper">
+                                                    <div class="property-thumb image-hover-effect-two position-relative">
+                                                        @if (noticia.Imagen?.Any() == true)
+                                                        {
+                                                            <img src="@noticia.Imagen" alt="Imagen Principal" style="height: auto;">
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="property-title-box d-flex align-items-center gap-10">
+                                                    <div>
+                                                        <h3 class="property-title underline"><a href="#">@noticia.Titulo</a></h3>
+                                                        <p class="">@* Lorem ipsum dolor sit amet, <br /> *@ @Html.Raw(noticia.Detalle) </p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="property-add-date">@noticia.Fecha</span>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center justify-content-start gap-10">
+                                                    <a href="@Url.Action("Edit", "MiNoticia", new { id = noticia.IdNoticia })" class="bd-primary-btn btn-style bd-success">Editar</a>
+                                                    <button class="bd-primary-btn btn-style btn-secondary" data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="@noticia.IdNoticia">Eliminar</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                                                               
+                                    @* <tr class="table-custom">
+                                        <td style="width: 280px;">
+                                            <div class="property-thumb-wrapper">
+                                                <div class="property-thumb image-hover-effect-two position-relative">
+                                                    <img src="assets/images/blog/blog-thumb-01.png" alt="image">
+                                                    <div class="property-thumb-date"></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="property-title-box d-flex align-items-center gap-10">
+                                                <div>
+                                                    <h3 class="property-title underline"><a href="#">Sed ut perspiciatis...</a></h3>
+                                                    <p class="">Lorem ipsum dolor sit amet, <br /> consectetur adipiscing elit. </p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="recent-activity-price-box">
+                                                <h5 class="mb-5">Redag</h5>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <ul class="recent-activity-list">
+                                                <li class="property-date mb-5">Agregado: <span class="property-add-date">Nov 14, 2024</span></li>
+                                            </ul>
+                                        </td>
+                                        <td><span class="bd-badge success">Activo</span></td>
+                                        <td>
+                                            <div class="d-flex align-items-center justify-content-start gap-10">
+                                                <a href="#" class="action-button download"><i class="fa-regular fa-eye"></i></a>
+                                                <a href="#" class="action-button edit"><i class="fa-sharp fa-light fa-pen"></i></a>
+                                                <button class="action-button delete"><i class="fa-regular fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr> *@
+                                </tbody>
+                            </table>
+                        </div>
+
+                @* <div class="pagination__wrapper mt-30">
+                            <div class="basic-pagination">
+                                <nav>
+                                    <ul>
+                                        <li>
+                                            <a href="#">
+                                                <i class="fa-regular fa-arrow-left"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">1</a>
+                                        </li>
+                                        <li>
+                                            <a class="current" href="#">2</a>
+                                        </li>
+                                        <li>
+                                            <a href="#">3</a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <i class="fa-regular fa-arrow-right"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div> *@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Confirmar Eliminación</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                ¿Está seguro de que desea eliminar esta noticia?
+            </div>
+            <div class="modal-footer">
+                <form method="post" asp-action="Delete" asp-controller="MisNoticias">
+                    <input type="hidden" id="deleteNoticiaId" name="id" value="" />
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Pass the property ID to the modal form
+    document.addEventListener("DOMContentLoaded", () => {
+        const deleteModal = document.getElementById("deleteModal");
+        deleteModal.addEventListener("show.bs.modal", function (event) {
+            const button = event.relatedTarget;
+            const noticiaId = button.getAttribute("data-id");
+            document.getElementById("deleteNoticiaId").value = noticiaId;
+        });
+    });
+</script>

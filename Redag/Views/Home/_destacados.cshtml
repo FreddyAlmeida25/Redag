@@ -1,0 +1,81 @@
+﻿@model Redag.Models.Inicio
+
+<section class="bd-featured-area section-space-bottom">
+    <div class="container">
+        <div class="row gy-30 align-items-center section-title-space">
+            <div class="col-xxl-7 col-xl-6 col-lg-6 col-md-7 col-sm-12">
+                <div class="section-title-wrapper anim-wrapper animation-style-3">
+                    <span class="section-subtitle uppercase">
+                        <i class="icon-home"></i>
+                        Destacado
+                    </span>
+                    <h2 class="section-title title-animation">@* @Model.TituloDestacado *@Proyectos Realizados</h2>
+                </div>
+
+            </div>
+            <div class="col-xxl-5 col-xl-6 col-lg-6 col-md-5 col-sm-12">
+            </div>
+        </div>
+        <div class="row  grid featured-portfolio-load-more g-5" data-show="3">
+            @foreach (var item in Model.Destacados)
+            {
+                <div class="col-xxl-4 col-xl-4 col-lg-6 col-md-6 grid-item cat1 cat3">
+                    <div class="featured-item style-three wow bdFadeInUp" data-wow-delay=".3s" data-wow-duration="1s">
+                        <div class="thumb-wrapper">
+                            <div class="badge-wrap">
+                            </div>
+                            @* <div class="price">
+                                <span>$@item.Precio</span>
+                            </div> *@
+                            <div class="thumb">
+                                <a href="/Propiedad/@item.IdPropiedad">
+                                    <figure>
+                                        <img src="@item.Images.FirstOrDefault(i => i.MainImage)?.ImagePath" alt="image" />
+                                    </figure>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="content">
+                            <h3 class="title"><a href="#">@item.Nombre</a></h3>
+                            <span class="info">@item.Ciudad, @item.Pais</span>
+                            <div class="bd-meta">
+                                @* <div class="meta-item">
+                                    <span class="icon"><i class="fa-regular fa-bed-front"></i></span><span class="title">
+                                        @item.NumeroDormitorios
+                                    </span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="icon"><i class="fa-duotone fa-shower"></i></span><span class="title">
+                                        @item.NumeroBanos
+                                    </span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="icon"><i class="fa-regular fa-arrows-maximize"></i></span><span class="title">@item.Dimensiones m²</span>
+                                </div> *@
+                            </div>
+                        </div>
+                        <div class="bd-meta-profile">
+                            <div class="bd-profile-info">
+                                @* <div class="thumb">
+                                    <a href="#">
+                                        <img src="~/images/user/user-thumb-01.png" alt="Image not found">
+                                    </a>
+                                </div> *@
+                                <h6 class="profile-title">
+                                    <span></span><a href="/Propiedad/@item.IdPropiedad">Más Información</a>
+                                </h6>
+                            </div>
+                            <div class="profile-arrow">
+                                <a class="link" href="/Propiedad/@item.IdPropiedad">
+                                    <span>
+                                        <i class="fa-regular fa-arrow-right-long"></i>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

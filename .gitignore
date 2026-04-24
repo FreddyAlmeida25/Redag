@@ -1,0 +1,24 @@
+# Build output
+bin/
+obj/
+publish/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+PublishProfiles/
+**/PublishProfiles/
+
+# Logs
+*.log
+
+# Local secrets and environment files
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.local.json
+
+# OS files
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,227 @@
+﻿@model Redag.Models.Inicio
+
+<form method="post" asp-action="SaveCaracteristicas" asp-controller="MiHome">
+    <div class="row gy-20">
+        <h5 class="card-heading-title">Sección - Características</h5>
+
+        <!-- Característica 1 -->
+        <div class="col-lg-6">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-titulo1">Título<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <input name="Caracteristica_Titulo1" id="caracteristicas-titulo1" type="text" value="@Model.Caracteristica_Titulo1" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-icono1">Ícono<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <select name="Caracteristica_Icono1" id="caracteristicas-icono1" class="form-control icon-dropdown" data-selected-value="@Model.Caracteristica_Icono1">
+                        <option value="">Seleccionar Ícono</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-detalle1">Detalle</label>
+                </div>
+                <div class="form-input">
+                    <textarea name="Caracteristica_Detalle1" id="caracteristicas-detalle1" cols="30" rows="4" class="form-control">@Model.Caracteristica_Detalle1</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="invoice-divider"></div>
+
+        <!-- Característica 2 -->
+        <div class="col-lg-6">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-titulo2">Título<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <input name="Caracteristica_Titulo2" id="caracteristicas-titulo2" type="text" value="@Model.Caracteristica_Titulo2" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-icono2">Ícono<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <select name="Caracteristica_Icono2" id="caracteristicas-icono2" class="form-control icon-dropdown" data-selected-value="@Model.Caracteristica_Icono2">
+                        <option value="">Seleccionar Ícono</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-detalle2">Detalle</label>
+                </div>
+                <div class="form-input">
+                    <textarea name="Caracteristica_Detalle2" id="caracteristicas-detalle2" cols="30" rows="4" class="form-control">@Model.Caracteristica_Detalle2</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="invoice-divider"></div>
+
+        <!-- Característica 3 -->
+        <div class="col-lg-6">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-titulo3">Título<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <input name="Caracteristica_Titulo3" id="caracteristicas-titulo3" type="text" value="@Model.Caracteristica_Titulo3" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-icono3">Ícono<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <select name="Caracteristica_Icono3" id="caracteristicas-icono3" class="form-control icon-dropdown" data-selected-value="@Model.Caracteristica_Icono3">
+                        <option value="">Seleccionar Ícono</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-detalle3">Detalle</label>
+                </div>
+                <div class="form-input">
+                    <textarea name="Caracteristica_Detalle3" id="caracteristicas-detalle3" cols="30" rows="4" class="form-control">@Model.Caracteristica_Detalle3</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="invoice-divider"></div>
+
+        <!-- Característica 4 -->
+        <div class="col-lg-6">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-titulo4">Título<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <input name="Caracteristica_Titulo4" id="caracteristicas-titulo4" type="text" value="@Model.Caracteristica_Titulo4" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-icono4">Ícono<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <select name="Caracteristica_Icono4" id="caracteristicas-icono4" class="form-control icon-dropdown" data-selected-value="@Model.Caracteristica_Icono4">
+                        <option value="">Seleccionar Ícono</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-detalle4">Detalle</label>
+                </div>
+                <div class="form-input">
+                    <textarea name="Caracteristica_Detalle4" id="caracteristicas-detalle4" cols="30" rows="4" class="form-control">@Model.Caracteristica_Detalle4</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Característica 5 -->
+        <div class="invoice-divider"></div>
+        <div class="col-lg-6">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-titulo5">Título<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <input name="Caracteristica_Titulo5" id="caracteristicas-titulo5" type="text" value="@Model.Caracteristica_Titulo5" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-icono5">Ícono<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <select name="Caracteristica_Icono5" id="caracteristicas-icono5" class="form-control icon-dropdown" data-selected-value="@Model.Caracteristica_Icono5">
+                        <option value="">Seleccionar Ícono</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-detalle5">Detalle</label>
+                </div>
+                <div class="form-input">
+                    <textarea name="Caracteristica_Detalle5" id="caracteristicas-detalle5" cols="30" rows="4" class="form-control">@Model.Caracteristica_Detalle5</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Característica 6 -->
+        <div class="invoice-divider"></div>
+        <div class="col-lg-6">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-titulo6">Título<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <input name="Caracteristica_Titulo6" id="caracteristicas-titulo6" type="text" value="@Model.Caracteristica_Titulo6" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-icono6">Ícono<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <select name="Caracteristica_Icono6" id="caracteristicas-icono6" class="form-control icon-dropdown" data-selected-value="@Model.Caracteristica_Icono6">
+                        <option value="">Seleccionar Ícono</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="caracteristicas-detalle6">Detalle</label>
+                </div>
+                <div class="form-input">
+                    <textarea name="Caracteristica_Detalle6" id="caracteristicas-detalle6" cols="30" rows="4" class="form-control">@Model.Caracteristica_Detalle6</textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="d-flex justify-content-center m-4">
+        <button type="submit" class="bd-btn btn-style btn-hover-x">Guardar</button>
+    </div>
+</form>

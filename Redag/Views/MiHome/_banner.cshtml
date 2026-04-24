@@ -1,0 +1,46 @@
+﻿@model Redag.Models.Inicio
+
+<form method="post" asp-action="SaveBanner" asp-controller="MiHome" enctype="multipart/form-data">
+    <div class="row gy-20">
+        <h5 class="card-heading-title">Seccion - Banner</h5>
+        <div class="col-lg-12">
+            <div class="form-input-box">
+                <div class="form-input-title">
+                    <label for="slogan">Slogan<span>*</span></label>
+                </div>
+                <div class="form-input">
+                    <input name="Slogan" id="slogan" type="text" value="@Model?.Slogan" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="mb-20">
+            <div class="form-input-title">
+                <label for="detalle_slogan">Detalle</label>
+            </div>
+            <div class="form-input">
+                <textarea name="SubSlogan" id="detalle_slogan" cols="30" rows="10" class="form-control">@Model?.SubSlogan</textarea>
+            </div>
+        </div>
+        <div class="property-details-gallery mb-20">
+            <h4 class="property-details-title-two">Banner Video</h4>
+            <div class="property-gallery-dropzone">
+                <div class="form-input-title">
+                    <label for="banner">Upload Banner Video</label>
+                </div>
+                <input type="file" name="BannerFile" id="banner" class="form-control">
+                @if (Model != null && !string.IsNullOrEmpty(Model.Banner))
+                {
+                    <div class="dz-preview dz-image-preview mt-3">
+                        <div class="dz-image" style="height:auto !important">
+                            <video src="@Model.Banner" style="width: 50% !important;" autoplay loop muted></video>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <!-- Submit Button -->
+    <div class="d-flex justify-content-center">
+        <button type="submit" class="bd-btn btn-style btn-hover-x">Guardar</button>
+    </div>
+</form>

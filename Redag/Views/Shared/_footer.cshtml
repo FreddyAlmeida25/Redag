@@ -1,0 +1,200 @@
+﻿@model Redag.Models.Inicio
+
+<footer class="black-bg">
+    <div class="bd-footer-area style-two">
+        <div class="container">
+            <div class="footer-top">
+                <div class="row g-5 align-items-center">
+                    <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-5">
+                        <div class="footer-content-left">
+                            <h4 class="footer-title">@Model.TituloFooter</h4>
+                            <p class="footer-description">@Model.SubTituloFooter</p>
+                        </div>
+                    </div>
+                    <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-7">
+                        <div class="footer-content-right">
+                            <div class="footer-from-content">
+                                <h4 class="footer-title">Suscríbete al boletín informativo.</h4>
+                                <form id="newsletterForm">
+                                    <div class="bd-common-form">
+                                        <input type="email" id="newsletterEmail" placeholder="Tu correo" required>
+                                        <button class="bd-btn btn-style btn-hover-x" type="submit">
+                                            <i class="far fa-arrow-right"></i>Suscribirse
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="row g-5">
+                <div class="col-xxl-3 col-xl-3 col-lg-3 col-md-4 col-sm-6">
+                    <div class="footer-widget footer-2-col-1">
+                        <div class="footer-widget-logo">
+                            <a href="/Contactenos">
+                                <img src="@Model.Contactanos.Logo" alt="logo not found" />
+                            </a>
+                        </div>
+                        <div class="footer-widget-content">
+                            <p class="footer-widget-description">
+                                Estamos disponibles durante el horario laboral habitual,
+                            </p>
+                            <div class="footer-contact-info">
+                                <div class="footer-contact-item">
+                                    <div class="footer-info-icon">
+                                        <span>
+                                            <i class="fa-regular fa-phone"></i>
+                                        </span>
+                                    </div>
+                                    <div class="footer-contact-call">
+                                        <span><a href="tel:@Model.Contactanos.TelefonoPrincipal">@Model.Contactanos.TelefonoPrincipal</a></span>
+                                    </div>
+                                </div>
+                                <div class="footer-contact-item">
+                                    <div class="footer-info-icon">
+                                        <span>
+                                            <i class="fa-sharp fa-solid fa-envelope"></i>
+                                        </span>
+                                    </div>
+                                    <div class="footer-contact-mail">
+                                        <span><a href="mailto:@Model.Contactanos.EmailPrincipal">@Model.Contactanos.EmailPrincipal</a></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-2 col-xl-2 col-lg-2 col-md-4 col-sm-6">
+                    <div class="footer-widget footer-2-col-2">
+                        <h3 class="footer-widget-title">Paginas</h3>
+                        <div class="footer-widget-links">
+                            <ul>
+                                <li class="underline"><a href="/Home">Inicio</a></li>
+                                <li class="underline"><a href="/Nosotros">Nosotros</a></li>
+                                <li class="underline"><a href="/Proyectos">Proyectos</a></li>
+                                <li class="underline"><a href="/Noticias">Noticias</a></li>
+                                <li class="underline"><a href="/Contactanos">Contactanos</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-xl-3 col-lg-3 col-md-4 col-sm-4">
+                    <div class="footer-widget footer-2-col-3">
+                        @* <h3 class="footer-widget-title">Category</h3>
+                        <div class="footer-widget-links">
+                            <ul>
+                                <li class="underline"><a href="#">Modern House</a></li>
+                                <li class="underline"><a href="#">Cottage House</a></li>
+                                <li class="underline"><a href="#">Cabin House</a></li>
+                                <li class="underline"><a href="#">Rambler House</a></li>
+                                <li class="underline"><a href="#">Pent House</a></li>
+                            </ul>
+                        </div> *@
+                    </div>
+                </div>
+                <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-8">
+                    <div class="footer-widget footer-2-col-4">
+                        @* <h3 class="footer-widget-title">Nuestras Propiedades</h3>
+                        <div class="footer-widget-gallery">
+                            <ul>
+                                <li>
+                                    <a href="#"><img src="~/images/footer/footer-small-thumb-01.png" alt="image not found"></a>
+                                </li>
+                                <li>
+                                    <a href="#"><img src="~/images/footer/footer-small-thumb-02.png" alt="image not found"></a>
+                                </li>
+                                <li>
+                                    <a href="#"><img src="~/images/footer/footer-small-thumb-03.png" alt="image not found"></a>
+                                </li>
+                                <li>
+                                    <a href="#"><img src="~/images/footer/footer-small-thumb-04.png" alt="image not found"></a>
+                                </li>
+                                <li>
+                                    <a href="#"><img src="~/images/footer/footer-small-thumb-05.png" alt="image not found"></a>
+                                </li>
+                                <li>
+                                    <a href="#"><img src="~/images/footer/footer-small-thumb-06.png" alt="image not found"></a>
+                                </li>
+                            </ul>
+                        </div> *@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-copyright-area">
+        <div class="container">
+            <div class="row">
+                <div class="footer-copyright-wrap">
+                    <div class="footer-copyright">
+                        <p class="description underline"> © <span id="year"></span> diseñado por <a href="#">Redag.</a> Todos los derechos reservados.</p>
+                    </div>
+                    <div class="footer-lang-item header-lang">
+                        <span class="footer-lang-toggle" id="footer-lang-toggle">
+                            <i class="fa-regular fa-globe"></i>Español
+                        </span>
+                        <ul>
+                            <li>
+                                <a href="#">Español</a>
+                            </li>
+                            <li>
+                                <a href="#">English</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+window.addEventListener("load", function () {
+    const form = document.getElementById("newsletterForm");
+    const input = document.getElementById("newsletterEmail");
+    const loader = document.getElementById("formLoadingBackdrop"); // shared global loader
+
+    if (form) {
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const email = input.value.trim();
+            if (!email || !email.includes(".")) {
+                alert("Por favor ingresa un correo válido.");
+                return;
+            }
+
+            const subject = `Nueva suscripción al boletín - ${email}`;
+            const message = `El siguiente usuario se ha suscrito al boletín:\n\nCorreo: ${email}`;
+
+            // Show shared backdrop
+            if (loader) loader.style.display = "flex";
+            input.disabled = true;
+
+            fetch('/api/email/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ subject, message })
+            })
+            .then(res => res.json())
+            .then(data => {
+                input.disabled = false;
+                if (loader) loader.style.display = "none";
+
+                if (data.success) {
+                    alert("¡Gracias por suscribirte!");
+                    form.reset();
+                } else {
+                    alert("Error al suscribirse: " + data.error);
+                }
+            })
+            .catch(err => {
+                input.disabled = false;
+                if (loader) loader.style.display = "none";
+                alert("Error de red: " + err);
+            });
+        });
+    }
+});
+</script>

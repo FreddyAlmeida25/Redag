@@ -1,0 +1,174 @@
+﻿@model Redag.Models.Propiedad
+
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    bool isEdit = Model?.IdPropiedad > 0;
+}
+
+<div class="app-content-wrapper">
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card-wrapper">
+                <div class="card-header d-flex justify-content-between">
+                    <h6 class="card-subtitle">@(isEdit ? "Editar Propiedad" : "Crear Propiedad")</h6>
+                    <a href="@Url.Action("Index", "MisPropiedades")" class="bd-primary-btn btn-style bd-info">Volver</a>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-action="Save" asp-controller="MisPropiedades" enctype="multipart/form-data">
+                        <input type="hidden" name="IdPropiedad" value="@Model?.IdPropiedad" />
+                        <input type="hidden" id="DeletedImages" name="DeletedImages" />
+                        <input type="hidden" id="MainImageId" name="MainImageId" />
+
+                        <!-- General Info -->
+                        <div class="mb-3">
+                            <label for="Nombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="Nombre" name="Nombre" value="@Model?.Nombre" required />
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="Ciudad" class="form-label">Ciudad</label>
+                                <input type="text" class="form-control" id="Ciudad" name="Ciudad" value="@Model?.Ciudad" />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="Precio" class="form-label">Precio</label>
+                                <input type="number" step="0.01" class="form-control" id="Precio" name="Precio" value="@Model?.Precio" />
+                            </div>
+                        </div>
+
+                        <!-- Property Details -->
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                <label for="NumeroHabitaciones" class="form-label">Habitaciones</label>
+                                <input type="number" class="form-control" id="NumeroHabitaciones" name="NumeroHabitaciones" value="@Model?.NumeroHabitaciones" />
+                            </div>
+                            <div class="col-md-4 mb-4 d-none">
+                                <label for="NumeroDormitorios" class="form-label">Dormitorios</label>
+                                <input type="number" class="form-control" id="NumeroDormitorios" name="NumeroDormitorios" value="@Model?.NumeroDormitorios" />
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <label for="NumeroBanos" class="form-label">Baños</label>
+                                <input type="number" class="form-control" id="NumeroBanos" name="NumeroBanos" value="@Model?.NumeroBanos" />
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <label for="Dimensiones" class="form-label">Dimensiones</label>
+                                <input type="text" class="form-control" id="Dimensiones" name="Dimensiones" value="@Model?.Dimensiones" />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="Descripcion" class="form-label">Descripción</label>
+                            <textarea name="Descripcion" id="Descripcion" cols="30" rows="10" class="form-control tinymce_simple_textarea">@Model?.Descripcion</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="Caracteristicas" class="form-label">Características</label>
+                            <textarea name="Caracteristicas" id="Caracteristicas" cols="30" rows="10" class="form-control tinymce_simple_textareaOLD">@Model?.Caracteristicas</textarea>
+                        </div>
+
+                        <!-- Google Maps -->
+                        <div class="mb-3">
+                            <label for="GoogleMapUrl" class="form-label">Google Maps URL</label>
+                            <input type="text" class="form-control" id="GoogleMapUrl" name="GoogleMapUrl" value="@Model?.GoogleMapUrl" />
+                        </div>
+
+                        <!-- Image Upload -->
+                        <div class="mb-3">
+                            <label for="Images" class="form-label">Imágenes</label>
+                            <input type="file" class="form-control" id="Images" name="imageFiles" multiple />
+                            @if (Model.Images?.Any() == true)
+                            {
+                                <div class="row mt-3" id="imageGallery">
+                                    @foreach (var image in Model.Images)
+                                    {
+                                        <div class="col-md-3 text-center image-wrapper" id="wrapper_@image.Id">
+                                            <label class="image-container">
+                                                <img src="@image.ImagePath" alt="Image @image.Id" class="selectable-image @(image.MainImage ? "selected" : "")" onclick="setMainImage(@image.Id)" />
+                                                
+                                            </label>
+                                            <button type="button" class="btn btn-danger btn-sm mt-2" onclick="removeImage(@image.Id)">Eliminar</button>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-flex justify-content-center">
+                            <button type="submit" class="bd-btn btn-style btn-hover-x">Guardar</button>
+                            <a href="@Url.Action("Index", "MisProyectos")" class="bd-primary-btn btn-style btn-secondary">Cancelar</a>
+                        </div>                        
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .selectable-image {
+        width: 100px;
+        height: auto;
+        border: 2px solid transparent;
+        border-radius: 5px;
+        transition: border 0.3s ease;
+        cursor: pointer;
+    }
+
+        .selectable-image.selected {
+            border-color: #007BFF; /* Bootstrap primary color */
+        }
+
+    .image-wrapper {
+        display: inline-block;
+        margin: 10px;
+    }
+
+    .main-image-input {
+        display: none; /* Hide the input field */
+    }
+
+</style>
+
+<script>
+    const deletedImages = [];
+
+    function removeImage(imageId) {
+        // Add the image ID to the deleted images list
+        deletedImages.push(imageId);
+
+        // Remove the image from the UI
+        const imageWrapper = document.getElementById(`wrapper_${imageId}`);
+        if (imageWrapper) {
+            imageWrapper.remove();
+        }
+
+        // Update the hidden input field
+        document.getElementById("DeletedImages").value = JSON.stringify(deletedImages);
+    }
+    function setMainImage(imageId) {
+
+        // Deselect all images
+        document.querySelectorAll('.selectable-image').forEach(img => {
+            img.classList.remove('selected');
+        });
+
+        // Deselect all hidden input fields
+        document.querySelectorAll('.main-image-input').forEach(input => {
+            input.classList.remove('active');
+        });
+
+        // Select the clicked image
+        const selectedImage = document.querySelector(`#wrapper_${imageId} .selectable-image`);
+        if (selectedImage) {
+            selectedImage.classList.add('selected');
+        }
+
+        // Mark the corresponding hidden input as active
+        const mainImageInput = document.querySelector(`#wrapper_${imageId} .main-image-input`);
+        if (mainImageInput) {
+            mainImageInput.classList.add('active');
+        }
+        console.log(imageId);
+        // Update the main image ID in the hidden field
+        document.getElementById("MainImageId").value = imageId;
+    }
+
+</script>

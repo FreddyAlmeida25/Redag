@@ -1,0 +1,58 @@
+﻿@model Redag.Models.Inicio
+
+<section class="bd-blgo-area section-space theme-bg-primary">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xxl-6 col-xl-6 col-lg-6">
+                <div class="section-title-space section-title-wrapper text-center anim-wrapper animation-style-3">
+                    <span class="section-subtitle uppercase">
+                        <i class="icon-home"></i>
+                        Noticias
+                    </span>
+                    <h2 class="section-title title-animation">@Model.TituloNoticias</h2>
+                </div>
+
+            </div>
+        </div>
+        <div class="row g-5">
+            @foreach (var item in Model.Noticias)
+            {
+                <div class="col-xl-6 col-lg-6 col-md-6">
+                    <div class="blog-item style-three wow bdFadeInUp" data-wow-delay=".3s" data-wow-duration="1s">
+                        <div class="blog-thumb">
+                            <a href="#">
+                                <img src="@item.Imagen" alt="image" />
+                            </a>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span>
+                                    <i class="fa-light fa-calendar"></i>
+                                    @item.Fecha
+                                </span>
+                            </div>
+                            <h3 class="title">
+                                <a href="#">
+                                    @item.Titulo
+                                </a>
+                            </h3>
+                            <p>
+                                @{
+                                    var truncatedDetalle = item.Detalle.Length > 150
+                                    ? item.Detalle.Substring(0, 150) + "..."
+                                    : item.Detalle;
+                                }
+                                @Html.Raw(truncatedDetalle)
+                            </p>
+                            <div class="blog-btn underline">
+                                <a href="/Noticias">
+                                    Leer más
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

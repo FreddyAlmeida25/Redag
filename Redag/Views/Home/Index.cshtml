@@ -1,0 +1,372 @@
+﻿@model Redag.Models.Inicio
+
+<!-- Banner area start -->
+@Html.Partial("~/Views/Shared/Header/_Video.cshtml")
+<!-- Banner area end -->
+<!-- About area Start -->
+@Html.Partial("~/Views/Home/_nosotros.cshtml")
+<!-- About area end -->
+<!-- Featured area start -->
+@Html.Partial("~/Views/Home/_destacados.cshtml", Model)
+<!-- Featured area end -->
+<!-- core features area start -->
+@Html.Partial("~/Views/Home/_caracteristicas.cshtml")
+<!-- core features area end -->
+<!-- services area start -->
+@* @Html.Partial("~/Views/Home/_servicios.cshtml") *@
+<!-- services area end -->
+<!-- property area start -->
+@Html.Partial("~/Views/Home/_propiedades.cshtml", Model)
+<!-- property area end -->
+<!-- brand area start -->
+<!--<section class="bd-brand-area section-space theme-bg-primary">
+    <div class="container">
+        <div class="row align-items-xl-center g-5">
+            <div class="col-xxl-5 col-xl-5 col-lg-5 col-md-5">
+                <div class="brand-section-top">
+                    <div class="section-title-wrapper anim-wrapper animation-style-3 mb-20">
+                        <span class="section-subtitle uppercase">
+                            <i class="icon-home"></i>
+                            Sponsors
+                        </span>
+                        <h2 class="section-title title-animation">Trusted partner off our brands</h2>
+                    </div>
+
+                    <p class="description mb-40">
+                        We believe in more than just buying and selling properties. & we believe in
+                        turning dreams into
+                        reality. Explore our curated selection of homes tailored.
+                    </p>
+                    <div class="bd-brand-btn d-flex">
+                        <a class="bd-half-outline-btn" href="#"><span class="text">Join Our Community</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-7 col-xl-7 col-lg-7 col-md-7">
+                <div class="brand-item-wrapper style-three">
+                    <div class="brand-thumb-wrapper">
+                        <div class="brand-thumb wow fadeIn" data-wow-delay=".3s">
+                            <figure><img src="~/images/brand/brand-thumb-06.png" alt="image"></figure>
+                        </div>
+                        <div class="brand-thumb wow fadeIn" data-wow-delay=".4s">
+                            <figure><img src="~/images/brand/brand-thumb-07.png" alt="image"></figure>
+                        </div>
+                    </div>
+                    <div class="brand-thumb-wrapper is-grid-style">
+                        <div class="brand-thumb wow fadeIn" data-wow-delay=".5s">
+                            <figure><img src="~/images/brand/brand-thumb-08.png" alt="image"></figure>
+                        </div>
+                        <div class="brand-thumb wow fadeIn" data-wow-delay=".6s">
+                            <figure><img src="~/images/brand/brand-thumb-09.png" alt="image"></figure>
+                        </div>
+                        <div class="brand-thumb wow fadeIn" data-wow-delay=".7s">
+                            <figure><img src="~/images/brand/brand-thumb-10.png" alt="image"></figure>
+                        </div>
+                    </div>
+                    <div class="brand-thumb-wrapper">
+                        <div class="brand-thumb wow fadeIn" data-wow-delay=".8s">
+                            <figure><img src="~/images/brand/brand-thumb-11.png" alt="image"></figure>
+                        </div>
+                        <div class="brand-thumb wow fadeIn" data-wow-delay=".9s">
+                            <figure><img src="~/images/brand/brand-thumb-12.png" alt="image"></figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>-->
+<!-- brand area end -->
+<!-- counter area start -->
+<!--<section class="bd-counter-area section-space-top">
+    <div class="container">
+        <div class="row g-0">
+            <div class="counter-wrapper style-two">
+                <div class="counter-item wow bdFadeInUp" data-wow-delay=".3s" data-wow-duration="1s">
+                    <span class="icon"><i class="icon-satisfied-client"></i></span>
+                    <div class="content">
+                        <h2 class="title">
+                            <span data-purecounter-duration="1" data-purecounter-end="1200"
+                                    class="purecounter">1200+</span>+
+                        </h2>
+                        <p class="description">Satisfied clients</p>
+                    </div>
+                    <div class="apartment-counter-divider"></div>
+                </div>
+                <div class="apartment-counter-divider"></div>
+                <div class="counter-item wow bdFadeInUp" data-wow-delay=".5s" data-wow-duration="1s">
+                    <span class="icon"><i class="icon-auction-house"></i></span>
+                    <div class="content">
+                        <h2 class="title">
+                            <span data-purecounter-duration="1" data-purecounter-end="1000"
+                                    class="purecounter">1000+</span>+
+                        </h2>
+                        <p class="description">Apartments sold</p>
+                    </div>
+                </div>
+                <div class="apartment-counter-divider"></div>
+                <div class="counter-item wow bdFadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                    <span class="icon"><i class="icon-award"></i></span>
+                    <div class="content">
+                        <h2 class="title">
+                            <span data-purecounter-duration="1" data-purecounter-end="1500"
+                                    class="purecounter">1500+</span>+
+                        </h2>
+                        <p class="description">Award won</p>
+                    </div>
+                </div>
+                <div class="apartment-counter-divider"></div>
+                <div class="counter-item wow bdFadeInUp" data-wow-delay=".9s" data-wow-duration="1s">
+                    <span class="icon"><i class="icon-project"></i></span>
+                    <div class="content">
+                        <h2 class="title">
+                            <span data-purecounter-duration="1" data-purecounter-end="900"
+                                    class="purecounter">900+</span>+
+                        </h2>
+                        <p class="description">Project handover</p>
+                    </div>
+                </div>
+                <div class="apartment-counter-top-line"></div>
+                <div class="apartment-counter-bottom-line"></div>
+            </div>
+        </div>
+    </div>
+</section>-->
+<!-- counter area end -->
+<!-- whyChoose area start -->
+@Html.Partial("~/Views/Home/_porque.cshtml")
+<!-- whyChoose area end -->
+<!-- testimonial area start -->
+<!--<section class="bd-testimonial-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="testimonial-item style-three wow bdFadeInUp" data-wow-delay=".3s" data-wow-duration="1s">
+                    <div class="testimonial-profile">
+                        <div class="testimonial-avatar">
+                            <img src="~/images/user/user-thumb-02.png" alt="image">
+                        </div>
+                        <h5 class="profile-name">Michael Nguyen</h5>
+                        <p class="profile-seller-role">Property Seller</p>
+                    </div>
+                    <div class="testimonial-info">
+                        <h5 class="info">
+                            “ Efficient, knowledgeable & made
+                            our home search a smooth experience. Highly recommended. ”
+                        </h5>
+                        <div class="quotes">
+                            <img src="~/images/shapes/quotes.png" alt="image">
+                        </div>
+                    </div>
+                    <div class="property-seller-web">
+                        <img src="~/images/shapes/google.png" alt="image">
+                        <img src="~/images/shapes/yelp.png" alt="image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>-->
+<!-- testimonial area end -->
+<!-- Marquee slide area start -->
+<!--<section class="bd-marquee-slide-area style-one position-relative ">
+    <div class="container-fluid overlap-section">
+        <div class="row position-relative mb-4">
+            <div class="swiper text-slider swiper-width-auto text-center" data-fade-offset="50" data-sliderSpeed="90000" data-autoPlay="true">
+                <div class="swiper-wrapper marquee-slide">
+                    <div class="swiper-slide">
+                        <h2 class="marquee-text text-black"> Perfect match for your dream house </h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>-->
+<!-- Marquee slide area end -->
+<!-- Neighbor area start -->
+@* @Html.Partial("~/Views/Home/_galeria.cshtml") *@
+<!-- Neighbor area enb -->
+<!-- team area start -->
+<!--<section class="bd-team-area section-space">
+    <div class="container">
+        <div class="row gy-30 align-items-center section-title-space">
+            <div class="col-xxl-6 col-xl-6 col-lg-6">
+                <div class="section-title-wrapper anim-wrapper animation-style-3">
+                    <span class="section-subtitle uppercase">
+                        <i class="icon-home"></i>
+                        our agents
+                    </span>
+                    <h2 class="section-title title-animation">Meet our Agents</h2>
+                </div>
+
+            </div>
+            <div class="col-xxl-6 col-xl-6 col-lg-6">
+                <div class="btn-inner text-lg-end">
+                    <a class="bd-btn btn-style btn-hover-x black-btn" href="agent-grid.html"><i class="fa-regular fa-arrow-right-long"></i>Discover more</a>
+                </div>
+            </div>
+        </div>
+        <div class="row g-5">
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="team-item style-three wow bdFadeInUp" data-wow-delay=".3s" data-wow-duration="1s">
+                    <div class="thumb">
+                        <figure><img src="~/images/agent/agent-07.png" alt="image"></figure>
+                    </div>
+                    <div class="content-inner">
+                        <div class="content">
+                            <h3 class="title"><a href="agent-details.html">Sarah Johnson</a></h3>
+                            <span class="info">Sr Real Estate Agent</span>
+                        </div>
+                        <div class="team-social">
+                            <ul>
+                                <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="team-item style-three wow bdFadeInUp" data-wow-delay=".5s" data-wow-duration="1s">
+                    <div class="thumb">
+                        <figure><img src="~/images/agent/agent-08.png" alt="image"></figure>
+                    </div>
+                    <div class="content-inner">
+                        <div class="content">
+                            <h3 class="title"><a href="agent-details.html">Todd C. Rivera</a></h3>
+                            <span class="info">Real Estate Advisors</span>
+                        </div>
+                        <div class="team-social">
+                            <ul>
+                                <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="team-item style-three wow bdFadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                    <div class="thumb">
+                        <figure><img src="~/images/agent/agent-09.png" alt="image"></figure>
+                    </div>
+                    <div class="content-inner">
+                        <div class="content">
+                            <h3 class="title"><a href="agent-details.html">Melvin K. Thorne</a></h3>
+                            <span class="info">Pinnacle Real Estate</span>
+                        </div>
+                        <div class="team-social">
+                            <ul>
+                                <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="team-item style-three wow bdFadeInUp" data-wow-delay=".9s" data-wow-duration="1s">
+                    <div class="thumb">
+                        <figure><img src="~/images/agent/agent-10.png" alt="image"></figure>
+                    </div>
+                    <div class="content-inner">
+                        <div class="content">
+                            <h3 class="title"><a href="agent-details.html">Burt M. Guthrie</a></h3>
+                            <span class="info">Found Property Group</span>
+                        </div>
+                        <div class="team-social">
+                            <ul>
+                                <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                                <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>-->
+<!-- team area end -->
+<!-- apartment type area start -->
+<!--<section class="bd-apartment-type-area section-space-bottom">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xxl-6 col-xl-6 col-lg-6">
+                <div class="section-title-wrapper anim-wrapper section-title-space text-center animation-style-3">
+                    <span class="section-subtitle uppercase">
+                        <i class="icon-home"></i>
+                        apartment
+                    </span>
+                    <h2 class="section-title title-animation">Types of apartment</h2>
+                </div>
+
+            </div>
+        </div>
+        <div class="apartment-type-wrapper">
+            <div class="apartment-type-card wow fadeIn" data-wow-delay=".3s">
+                <span class="apartment-type-icon is-orange"><i class="icon-villa"></i></span>
+                <div class="apartment-name-details">
+                    <h6 class="apartment-name">Villa</h6>
+                    <p class="apartment-property">20 Property</p>
+                </div>
+            </div>
+            <div class="apartment-type-card wow fadeIn" data-wow-delay=".4s">
+                <span class="apartment-type-icon is-orange"><i class="icon-penthouse"></i></span>
+                <div class="apartment-name-details">
+                    <h6 class="apartment-name">Penthouse</h6>
+                    <p class="apartment-property">25 Property</p>
+                </div>
+            </div>
+            <div class="apartment-type-card wow fadeIn" data-wow-delay=".5s">
+                <span class="apartment-type-icon is-orange"><i class="icon-urban"></i></span>
+                <div class="apartment-name-details">
+                    <h6 class="apartment-name">Urban</h6>
+                    <p class="apartment-property">15 Property</p>
+                </div>
+            </div>
+            <div class="apartment-type-card wow fadeIn" data-wow-delay=".6s">
+                <span class="apartment-type-icon is-orange"><i class="icon-factories"></i></span>
+                <div class="apartment-name-details">
+                    <h6 class="apartment-name">Factory</h6>
+                    <p class="apartment-property">30 Property</p>
+                </div>
+            </div>
+            <div class="apartment-type-card wow fadeIn" data-wow-delay=".7s">
+                <span class="apartment-type-icon is-orange"><i class="icon-warehouse"></i></span>
+                <div class="apartment-name-details">
+                    <h6 class="apartment-name">Warehouse</h6>
+                    <p class="apartment-property">10 Property</p>
+                </div>
+            </div>
+            <div class="apartment-type-card wow fadeIn" data-wow-delay=".8s">
+                <span class="apartment-type-icon is-orange"><i class="icon-city"></i></span>
+                <div class="apartment-name-details">
+                    <h6 class="apartment-name">City</h6>
+                    <p class="apartment-property">35 Property</p>
+                </div>
+            </div>
+            <div class="apartment-type-card wow fadeIn" data-wow-delay=".9s">
+                <span class="apartment-type-icon is-orange"><i class="icon-store"></i></span>
+                <div class="apartment-name-details">
+                    <h6 class="apartment-name">Store</h6>
+                    <p class="apartment-property">40 Property</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>-->
+<!-- apartment type area end -->
+<!-- blog area start -->
+@Html.Partial("~/Views/Home/_noticias.cshtml", Model)
+<!-- blog area start -->
+<!-- Faq area start -->
+@* @Html.Partial("~/Views/Home/_faq.cshtml") *@
+<!-- Faq area end -->

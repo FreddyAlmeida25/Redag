@@ -1,0 +1,124 @@
+﻿@model Redag.Models.Inicio
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    string activeTab = ViewContext.HttpContext.Request.Query["activeTab"];
+}
+<style>
+    .nav-tabs .nav-item .nav-link {
+        border: 1px solid #ddd; /* Add border around each tab */
+        margin-right: 2px; /* Add spacing between tabs */
+        border-radius: 4px; /* Make the edges slightly rounded */
+        background-color: #f9f9f9; /* Light background for tabs */
+        transition: all 0.3s ease; /* Smooth hover effect */
+    }
+
+        .nav-tabs .nav-item .nav-link:hover {
+            background-color: #e6e6e6; /* Slightly darker background on hover */
+        }
+
+        .nav-tabs .nav-item .nav-link.active {
+            background-color: #fff; /* Highlight the active tab */
+            border-color: #007BFF #007BFF #fff; /* Add specific border color for active state */
+            font-weight: bold; /* Make the active tab bold */
+        }
+</style>
+
+
+<div class="app-content-wrapper">
+    <div class="row justify-content-center">
+        <div class="col-xl-12">
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(activeTab == "banner" || string.IsNullOrEmpty(activeTab) ? "active" : "")" id="tab1-tab" data-bs-toggle="tab" data-bs-target="#tab1" type="button" role="tab" aria-controls="tab1" aria-selected="@(activeTab == "banner" || string.IsNullOrEmpty(activeTab))">Banner</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(activeTab == "nosotros" ? "active" : "")" id="tab2-tab" data-bs-toggle="tab" data-bs-target="#tab2" type="button" role="tab" aria-controls="tab2" aria-selected="@(activeTab == "nosotros")">Nosotros</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(activeTab == "destacados" ? "active" : "")" id="tab3-tab" data-bs-toggle="tab" data-bs-target="#tab3" type="button" role="tab" aria-controls="tab3" aria-selected="@(activeTab == "destacados")">Destacados</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(activeTab == "caracteristicas" ? "active" : "")" id="tab4-tab" data-bs-toggle="tab" data-bs-target="#tab4" type="button" role="tab" aria-controls="tab4" aria-selected="@(activeTab == "caracteristicas")">Características</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(activeTab == "propiedades" ? "active" : "")" id="tab5-tab" data-bs-toggle="tab" data-bs-target="#tab5" type="button" role="tab" aria-controls="tab5" aria-selected="@(activeTab == "propiedades")">Propiedades</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(activeTab == "porque" ? "active" : "")" id="tab6-tab" data-bs-toggle="tab" data-bs-target="#tab6" type="button" role="tab" aria-controls="tab6" aria-selected="@(activeTab == "porque")">Porque</button>
+                </li>
+                @* <li class="nav-item" role="presentation">
+                    <button class="nav-link @(activeTab == "noticias" ? "active" : "")" id="tab7-tab" data-bs-toggle="tab" data-bs-target="#tab7" type="button" role="tab" aria-controls="tab7" aria-selected="@(activeTab == "noticias")">Noticias</button>
+                </li> *@
+            </ul>
+            <div class="card-wrapper">
+                <!-- Tabs Content -->
+                <div class="tab-content" id="myTabContent">
+                    <div class="tab-pane fade @(activeTab == "banner" || string.IsNullOrEmpty(activeTab) ? "show active" : "")" id="tab1" role="tabpanel" aria-labelledby="tab1-tab">
+                        @Html.Partial("~/Views/MiHome/_banner.cshtml", Model)
+                    </div>
+                    <div class="tab-pane fade @(activeTab == "nosotros" ? "show active" : "")" id="tab2" role="tabpanel" aria-labelledby="tab2-tab">
+                        @Html.Partial("~/Views/MiHome/_nosotros.cshtml", Model)
+                    </div>
+                    <div class="tab-pane fade @(activeTab == "destacados" ? "show active" : "")" id="tab3" role="tabpanel" aria-labelledby="tab3-tab">
+                        @Html.Partial("~/Views/MiHome/_destacado.cshtml", Model.Propiedades)
+                    </div>
+                    <div class="tab-pane fade @(activeTab == "caracteristicas" ? "show active" : "")" id="tab4" role="tabpanel" aria-labelledby="tab4-tab">
+                        @Html.Partial("~/Views/MiHome/_caracteristicas.cshtml", Model)
+                    </div>
+                    <div class="tab-pane fade @(activeTab == "propiedades" ? "show active" : "")" id="tab5" role="tabpanel" aria-labelledby="tab5-tab">
+                        @Html.Partial("~/Views/MiHome/_propiedad.cshtml", Model.Propiedades)
+                    </div>
+                    <div class="tab-pane fade @(activeTab == "porque" ? "show active" : "")" id="tab6" role="tabpanel" aria-labelledby="tab6-tab">
+                        @Html.Partial("~/Views/MiHome/_porque.cshtml", Model)
+                    </div>
+                    @* <div class="tab-pane fade @(activeTab == "noticias" ? "show active" : "")" id="tab7" role="tabpanel" aria-labelledby="tab7-tab">
+                        @Html.Partial("~/Views/MiHome/_noticias.cshtml", Model)
+                    </div> *@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Define the list of icon options
+        const iconOptions = [
+            { value: "icon-location", text: "Ubicación privilegiada" },
+            { value: "icon-modern-living", text: "Vida Moderna" },
+            { value: "icon-eco-friendly", text: "Ecológico" },
+            { value: "icon-innovation", text: "Tecnología moderna" },
+            { value: "icon-easy-accessibility", text: "Accesibilidad Fácil" },
+            { value: "icon-cctv-camera", text: "Cámaras de Seguridad" }
+        ];
+
+        // Find all dropdowns with the class 'icon-dropdown'
+        const dropdowns = document.querySelectorAll(".icon-dropdown");
+
+        // Populate each dropdown with options
+        dropdowns.forEach((dropdown) => {
+            // Clear existing options to avoid duplication
+            dropdown.innerHTML = `<option value="">Seleccionar Ícono</option>`;
+
+            // Add icon options dynamically
+            iconOptions.forEach((option) => {
+                const optElement = document.createElement("option");
+                optElement.value = option.value;
+                optElement.textContent = option.text;
+                dropdown.appendChild(optElement);
+            });
+
+            // Set the selected value from the 'data-selected-value' attribute, if present
+            const selectedValue = dropdown.getAttribute("data-selected-value");
+            if (selectedValue) {
+                dropdown.value = selectedValue;
+            }
+        });
+
+        // Reinitialize nice-select for all updated dropdowns
+        if ($(".icon-dropdown").niceSelect) {
+            $(".icon-dropdown").niceSelect("destroy"); // Destroy existing nice-select instances
+            $(".icon-dropdown").niceSelect(); // Reinitialize nice-select
+        }
+    });
+</script>
+

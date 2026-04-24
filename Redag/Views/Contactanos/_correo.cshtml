@@ -1,0 +1,161 @@
+﻿@model Redag.Models.Inicio
+
+<section class="bd-contact-form section-space-bottom">
+    <div class="container">
+        <div class="row gy-24 justify-content-between">
+            <div class="col-xxl-5 col-xl-5 col-lg-6">
+                <div class="section-title-wrapper anim-wrapper animation-style-3 mb-30">
+                    <span class="section-subtitle uppercase mb-20">
+                        <span>
+                            <svg width="17" height="15"
+                                 viewBox="0 0 17 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16.5859 7.23047C16.668 7.3125 16.7227 7.42188 16.75 7.55859C16.7227 7.66797 16.6953 7.75 16.6133 7.83203L16.0391 8.48828C15.957 8.57031 15.8477 8.625 15.7109 8.625C15.6016 8.625 15.4922 8.59766 15.4102 8.51562L15 8.13281V13.875C15 14.3672 14.5898 14.75 14.125 14.75H3.625C3.13281 14.75 2.75 14.3672 2.75 13.875V8.13281L2.3125 8.51562C2.23047 8.59766 2.12109 8.625 2.01172 8.625C1.875 8.625 1.76562 8.57031 1.68359 8.48828L1.10938 7.83203C1.02734 7.77734 0.972656 7.66797 0.972656 7.55859C0.972656 7.42188 1.05469 7.3125 1.13672 7.23047L8.13672 1.05078C8.30078 0.886719 8.62891 0.75 8.875 0.75C9.09375 0.75 9.42188 0.886719 9.58594 1.05078L12.375 3.48438V2.0625C12.375 1.84375 12.5664 1.625 12.8125 1.625H14.5625C14.7812 1.625 15 1.84375 15 2.0625V5.80859L16.5859 7.23047ZM10.625 8.92578V6.60156C10.5977 6.27344 10.3516 6.02734 10.0234 6H7.69922C7.37109 6.02734 7.125 6.27344 7.125 6.60156V8.92578C7.125 9.25391 7.37109 9.5 7.69922 9.5H10.0234C10.3516 9.5 10.5977 9.25391 10.625 8.92578Z"
+                                      fill="#ED6E5A" />
+                            </svg>
+                        </span>Contactanos
+                    </span>
+                    <h2 class="section-title title-animation mb-20">Escríbenos un mensaje!</h2>
+                    <div class="section-divider mb-25"></div>
+                    <div class="contact-social">
+                        <span class="contact-social-title d-block mb-20">Siguenos en:</span>
+                        <div class="contact-info-social style-two">
+                            <ul>
+                                @if (@Model.Contactanos.URL_Instagram.Length > 0)
+                                {
+                                    <li><a href="@Model.Contactanos.URL_Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+                                }
+                                @if (@Model.Contactanos.URL_X.Length > 0)
+                                {
+                                    <li><a href="@Model.Contactanos.URL_X"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                }
+                                @if (@Model.Contactanos.URL_Facebook.Length > 0)
+                                {
+                                    <li><a href="@Model.Contactanos.URL_Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                }
+                                @if (@Model.Contactanos.URL_LinkedIn.Length > 0)
+                                {
+                                    <li><a href="@Model.Contactanos.URL_LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                                }
+                                @if (@Model.Contactanos.URL_YouTube.Length > 0)
+                                {
+                                    <li><a href="@Model.Contactanos.URL_YouTube"><i class="fa-brands fa-youtube"></i></a></li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-7 col-xl-7 col-lg-7">
+                <div class="contact-wrapper style-one">
+                    <div class="contact-from">
+                        <form id="contactForm">
+                        <div class="row g-5 align-items-center justify-content-center">
+                            <div class="col-lg-6">
+                                <div class="form-input-box has-icon icon-right">
+                                    <div class="form-input">
+                                        <input name="name2" id="contactName" type="text" placeholder="Tu Nombre">
+                                        <div class=""><span><i class="fa-solid fa-user"></i></span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-input-box has-icon icon-right">
+                                    <div class="form-input">
+                                        <input name="email2" id="contactEmail" type="text" placeholder="Tu Correo">
+                                        <div class=""><span><i class="fa-solid fa-envelope"></i></span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-input-box has-icon icon-right">
+                                    <div class="form-input">
+                                        <input name="number2" id="contactPhone" type="text" placeholder="Tu Teléfono">
+                                        <div class=""><span><i class="fa-solid fa-phone"></i></span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-input-box has-icon icon-right">
+                                    <div class="form-input">
+                                        <input name="subject" id="contactSubject" type="text" placeholder="Tema" value="Más información" disabled>
+                                        <div class=""><span><i class="fa-solid fa-book"></i></span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 text-center">
+                                <div class="form-input-box has-icon icon-right">
+                                    <div class="form-input">
+                                        <textarea name="message" id="contactMessage" placeholder="Tu Mensaje"></textarea>
+                                        <div class=""><span><i class="fa-solid fa-pen"></i></span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 text-center">
+                                <button class="bd-btn btn-style btn-hover-x btn-black w-100" type="submit">
+                                    Enviar Mensaje
+                                </button>
+                            </div>
+                        </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("contactForm");
+        const loader = document.getElementById("formLoadingBackdrop");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("contactName").value.trim();
+            const email = document.getElementById("contactEmail").value.trim();
+            const phone = document.getElementById("contactPhone").value.trim();
+            const messageText = document.getElementById("contactMessage").value.trim();
+
+            if (!name || !email || !messageText) {
+                alert("Por favor completa todos los campos obligatorios.");
+                return;
+            }
+
+            const subject = `Formulario de Contacto - ${name}`;
+            const message = `
+    Nombre: ${name}
+    Correo: ${email}
+    Teléfono: ${phone}
+
+    Mensaje:
+    ${messageText}
+            `;
+
+            // Show loading
+            loader.style.display = "flex";
+
+            fetch('/api/email/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ subject, message })
+            })
+            .then(res => res.json())
+            .then(data => {
+                // Hide loading
+                loader.style.display = "none";
+
+                if (data.success) {
+                    alert("Mensaje enviado correctamente. ¡Gracias por contactarnos!");
+                    form.reset();
+                } else {
+                    alert("Error al enviar el mensaje: " + data.error);
+                }
+            })
+            .catch(err => {
+                loader.style.display = "none";
+                alert("Error en la conexión: " + err);
+            });
+        });
+    });
+</script>
+

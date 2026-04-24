@@ -1,0 +1,34 @@
+﻿@model Redag.Models.Inicio
+
+<!-- Breadcrumb area start -->
+<section class="bd-breadcrumb-area p-relative fix">
+    <!-- breadcrumb background image -->
+    <div class="bd-breadcrumb-bg" data-background="/img/contactanos/banner.png"></div>
+    <div class="bd-breadcrumb-wrapper p-relative">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-10">
+                    <div class="bd-breadcrumb">
+                        <div class="bd-breadcrumb-content text-center" style="margin-top:100px;">
+                            <h1 class="bd-breadcrumb-title">Contactanos</h1>
+                            <div class="bd-breadcrumb-list">
+                                <span><a href="/"><i class="icon-home"></i>Inicio</a></span>
+                                <span>Contactanos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb area end -->
+<!-- Contact address area start -->
+@Html.Partial("~/Views/Contactanos/_datos.cshtml", @Model)
+<!-- Contact address area end -->
+<!-- Contact form area start -->
+@Html.Partial("~/Views/Contactanos/_correo.cshtml")
+<!-- Contact form area end -->
+<!-- Google map area start -->
+@Html.Partial("~/Views/Contactanos/_mapa.cshtml", @Model)
+<!-- Google map area end-->

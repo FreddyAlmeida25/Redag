@@ -1,0 +1,286 @@
+﻿@model Redag.Models.Inicio
+
+<style>
+    /* Ensure swiper images maintain aspect ratio and fit within the container */
+    .swiper-image {
+        width: 100%; /* Make the image width fit the container */
+        height: auto; /* Maintain aspect ratio */
+        max-height: 500px; /* Set a max height to prevent excessively tall images */
+        object-fit: cover; /* Ensure the image covers the container uniformly */
+        display: block; /* Fixes any inline spacing issues */
+    }
+
+    /* Optional: Set a fixed height for the swiper-slide to make layout consistent */
+    .swiper-slide {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 500px; /* Ensure a consistent height for all slides */
+        overflow: hidden; /* Crop any excess part of the image */
+        background: #f4f4f4; /* Optional: Add a background color for better visibility */
+    }
+
+</style>
+<!-- property slider area start -->
+<div class="bd-property-details-area fix pt-30">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="property-details-wrapper">
+                    <div class="swiper property-details-active">
+                        <div class="swiper-wrapper">
+                            @foreach (var item in Model.Propiedad.Images)
+                             {
+                                <div class="swiper-slide">
+                                    <div class=" property-details-item">
+                                        <div class="property-details-item-thumb">
+                                            <img src="@item.ImagePath" alt="" class="swiper-image" />
+                                        </div>
+                                    </div>
+                                </div>
+                             }
+                        </div>
+                        <!-- If we need navigation buttons -->
+                        <div class="property-details-navigation d-none d-sm-block">
+                            <button class="property-details-button-prev circle-btn is-bg-white">
+                                <i class="fa-regular fa-arrow-left-long"></i>
+                            </button>
+                            <button class="property-details-button-next circle-btn is-bg-white">
+                                <i class="fa-regular fa-arrow-right-long"></i>
+                            </button>
+                        </div>
+                        <!-- If we need pagination -->
+                        <div class="pagination-wrapper d-block d-sm-none">
+                            <div class="bd-swiper-dot text-center"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- property slider area end -->
+<!-- property details content start -->
+<section class="bd-property-details-area section-space-medium">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-xl-8 col-lg-8">
+                <div class="property-details-content-inner">
+                    <div class="property-details-meta">
+                    </div>
+                    <h2 class="property-details-title">@Model.Propiedad.Nombre</h2>
+                    <span class="property-details-location">
+                        <i class="fa-regular fa-location-dot"></i>
+                        @Model.Propiedad.Ciudad, @Model.Propiedad.Pais
+                    </span>
+                    <h4 class="property-details-title-two">Descripción</h4>
+                    <div class="property-details-descrip-text">
+                        @Html.Raw(Model.Propiedad.Descripcion)
+                    </div>
+                    <h4 class="property-details-title-two">Detalles</h4>
+                    <div class="property-details-info-list wow bdFadeInUp d-none" data-wow-delay=".3s" data-wow-duration="1s">
+                        <ul>
+                            @* <li><label>Property ID:</label> <span>PT30</span></li>
+                            <li><label>Home Area: </label> <span>150 sqft</span></li> *@
+                            <li><label>Dormitorios:</label> <span>@Model.Propiedad.NumeroDormitorios</span></li>
+                            <li><label>Baños:</label> <span>@Model.Propiedad.NumeroBanos</span></li>
+                            @* <li><label>Year built:</label> <span>1990</span></li> *@
+                        </ul>
+                        <ul>
+                            @* <li><label>Lot Area:</label> <span>PT30 </span></li>
+                            <li><label>Lot dimensions:</label> <span>150 sqft</span></li> *@
+                            @* <li><label>Cuartos:</label> <span>@Model.Propiedad.NumeroHabitaciones</span></li> *@
+                            <li><label>Dimensiones:</label> <span>@Model.Propiedad.Dimensiones m²</span></li>
+                            @* <li><label>Price:</label> <span>5</span></li>
+                            <li><label>Property Status:</label> <span>For Sale</span></li> *@
+                        </ul>
+                    </div>
+                    <div class="property-details-benefits wow bdFadeInUp" data-wow-delay=".3s" data-wow-duration="1s">
+                        @{
+                            // Split Caracteristicas into chunks of 4
+                            var caracteristicasChunks = Model.Propiedad.Caracteristicas.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries)
+                            .Select((value, index) => new { value, index })
+                            .GroupBy(x => x.index / 4)
+                            .Select(group => group.Select(x => x.value).ToList())
+                            .ToList();
+
+                            foreach (var chunk in caracteristicasChunks)
+                            {
+                                <div class="property-details-benefits-list">
+                                    <ul>
+                                        @foreach (var caracteristica in chunk)
+                                        {
+                                            <li>
+                                                <span class="list-icon">
+                                                    <i class="fa-solid fa-check"></i>
+                                                </span>
+                                                @caracteristica
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            }
+                        }
+                    </div>
+                    <h4 class="property-details-title-two"> Ubicación</h4>
+                    <div class="property-details-google-map wow bdFadeInUp" data-wow-delay=".3s" data-wow-duration="1s">
+                        <iframe src="@Model.Propiedad.GoogleMapUrl" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>                    
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-4">
+                <div class="agent-sidebar-wrapper bd-sidebar-sticky">
+                    <div class="agent-details-widget mb-35">
+                        <h3 class="sidebar-widget-title">Contáctanos</h3>
+                        <form id="propertyInterestForm">
+                            <div class="row g-3">
+                                <div class="col-xl-12">
+                                    <div class="input-box">
+                                        <input type="text" id="propContactName" placeholder="Nombre">
+                                    </div>
+                                </div>
+                                <div class="col-xl-12">
+                                    <div class="input-box">
+                                        <input type="email" id="propContactEmail" placeholder="Correo">
+                                    </div>
+                                </div>
+                                <div class="col-xl-12">
+                                    <div class="input-box">
+                                        <input type="text" id="propContactPhone" placeholder="Teléfono">
+                                    </div>
+                                </div>
+                                <div class="col-xl-12">
+                                    <div class="input-box">
+                                        <textarea id="propContactMessage" cols="30" rows="10" placeholder="Mensaje">¡Quiero más información!</textarea>
+                                    </div>
+                                </div>
+                                <div class="col-xl-12">
+                                    <div class="agent-details-btn">
+                                        <button class="bd-btn btn-style btn-hover-x w-100 btn-black" type="submit">
+                                            Solicitar Información
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- property details content end -->
+<!-- Modal for Image Preview -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage" src="" class="img-fluid">
+            </div>
+            <div class="modal-footer">
+                <button id="prevBtn" class="btn btn-secondary">Anterior</button>
+                <button id="nextBtn" class="btn btn-secondary">Siguiente</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            let images = [];
+            let currentIndex = 0;
+
+            // Collect all image URLs from inside .property-details-item-thumb
+            $(".property-details-item-thumb img").each(function () {
+                images.push($(this).attr("src"));
+            });
+
+            // Open Modal on .property-details-item-thumb Click
+            $(".property-details-item-thumb").click(function () {
+                let clickedImage = $(this).find("img").attr("src"); // Get image inside the clicked container
+                currentIndex = images.indexOf(clickedImage);
+                $("#modalImage").attr("src", clickedImage);
+                $("#imageModal").modal("show");
+            });
+
+            // Next Button
+            $("#nextBtn").click(function () {
+                currentIndex = (currentIndex + 1) % images.length;
+                $("#modalImage").attr("src", images[currentIndex]);
+            });
+
+            // Previous Button
+            $("#prevBtn").click(function () {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                $("#modalImage").attr("src", images[currentIndex]);
+            });
+        });
+    </script>
+    <script>
+        window.addEventListener("load", function () {
+            const form = document.getElementById("propertyInterestForm");
+            const name = document.getElementById("propContactName");
+            const email = document.getElementById("propContactEmail");
+            const phone = document.getElementById("propContactPhone");
+            const message = document.getElementById("propContactMessage");
+            const loader = document.getElementById("formLoadingBackdrop");
+
+            if (form) {
+                form.addEventListener("submit", function (e) {
+                    e.preventDefault();
+
+                        const property = "@Html.Raw(Model.Propiedad.Nombre.Replace("\"", "\\\""))";
+                        const subject = `Interés en propiedad: ${property}, ${email.value.trim()}`;
+                    const fullMessage = `
+        El siguiente usuario está interesado en la propiedad: ${property}
+
+        Nombre: ${name.value.trim()}
+        Correo: ${email.value.trim()}
+        Teléfono: ${phone.value.trim()}
+
+        Mensaje:
+        ${message.value.trim()}
+                    `;
+
+                    // Basic validation
+                    if (!name.value || !email.value) {
+                        alert("Por favor ingresa tu nombre y correo.");
+                        return;
+                    }
+
+                    // Show backdrop
+                    if (loader) loader.style.display = "flex";
+
+                    fetch('/api/email/send', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ subject, message: fullMessage })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (loader) loader.style.display = "none";
+
+                        if (data.success) {
+                            alert("¡Gracias por tu interés! Te contactaremos pronto.");
+                            form.reset();
+                        } else {
+                            alert("Error al enviar el mensaje: " + data.error);
+                        }
+                    })
+                    .catch(err => {
+                        if (loader) loader.style.display = "none";
+                        alert("Error de red: " + err);
+                    });
+                });
+            }
+        });
+    </script>
+
+}

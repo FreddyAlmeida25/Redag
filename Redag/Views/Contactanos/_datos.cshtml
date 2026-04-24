@@ -1,0 +1,38 @@
+﻿@model Redag.Models.Inicio
+
+<section class="bd-contact address section-space">
+    <div class="container">
+        <div class="row gy-30">
+            <div class="col-xxl-4 col-xl-4 col-lg-4">
+                <div class="contact-box">
+                    <div class="contact-icon mb-30"><i class="fa-light fa-phone-volume"></i></div>
+                    <h5 class="contact-title mb-15">Teléfono</h5>
+                    <div class="contact-content">
+                        <a href="tel:@Model.Contactanos.TelefonoPrincipal">@Model.Contactanos.TelefonoPrincipal</a>
+                        <a href="tel:@Model.Contactanos.TelefonoSecundario">@Model.Contactanos.TelefonoSecundario</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-4 col-xl-4 col-lg-4">
+                <div class="contact-box">
+                    <div class="contact-icon mb-30"><i class="fa-sharp fa-light fa-envelope"></i></div>
+                    <h5 class="contact-title mb-15">Correo</h5>
+                    <div class="contact-content">
+                        <a href="mailto:@Model.Contactanos.EmailPrincipal">@Model.Contactanos.EmailPrincipal</a>
+                        <a href="mailto:@Model.Contactanos.EmailSecundario">@Model.Contactanos.EmailSecundario</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-4 col-xl-4 col-lg-4">
+                <div class="contact-box">
+                    <div class="contact-icon mb-30"><i class="fa-sharp fa-light fa-location-dot"></i></div>
+                    <h5 class="contact-title mb-15">Ubicación</h5>
+                    <div class="contact-content">
+                        <a target="_blank" href="#">
+                            @Model.Contactanos.Direccion</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

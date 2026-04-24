@@ -1,0 +1,95 @@
+﻿@{
+    var infoMessage = TempData["Info"] as string;
+    var warningMessage = TempData["Warning"] as string;
+    var errorMessage = TempData["Error"] as string;
+    var successMessage = TempData["Success"] as string;
+}
+
+<div id="toastContainer" class="toast-container position-fixed top-0 end-0 m-3">
+    <!-- Toast will be dynamically updated here -->
+    <div id="dynamicToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+            <strong id="toastTitle" class="me-auto">Notification</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div id="toastBody" class="toast-body fs-4">
+            This is a dynamic message!
+        </div>
+    </div>
+</div>
+
+<script>
+    function showToast(type, message) {
+        const toastElement = document.getElementById("dynamicToast");
+        const toastBody = document.getElementById("toastBody");
+        const toastTitle = document.getElementById("toastTitle");
+
+        // Remove all type classes
+        toastElement.classList.remove("toast-success", "toast-warning", "toast-error", "toast-info", "toast-default");
+
+        // Set title and style based on type
+        switch (type) {
+            case "success":
+                toastElement.classList.add("toast-success");
+                toastTitle.textContent = "Success";
+                break;
+            case "warning":
+                toastElement.classList.add("toast-warning");
+                toastTitle.textContent = "Warning";
+                break;
+            case "error":
+                toastElement.classList.add("toast-error");
+                toastTitle.textContent = "Error";
+                break;
+            case "info":
+                toastElement.classList.add("toast-info");
+                toastTitle.textContent = "Info";
+                break;
+            default:
+                toastElement.classList.add("toast-default");
+                toastTitle.textContent = "Notification";
+                break;
+        }
+
+        // Update the message
+        toastBody.textContent = message;
+
+        // Show the toast using Bootstrap's toast API
+        const toast = new bootstrap.Toast(toastElement);
+        toast.show();
+    }
+
+    // Check for messages and trigger the toast accordingly
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <text>
+            document.addEventListener("DOMContentLoaded", function () {
+                showToast("error", "@errorMessage");
+            });
+        </text>
+    }
+    @if (!string.IsNullOrEmpty(warningMessage))
+    {
+        <text>
+            document.addEventListener("DOMContentLoaded", function () {
+                showToast("warning", "@warningMessage");
+            });
+        </text>
+    }
+    @if (!string.IsNullOrEmpty(infoMessage))
+    {
+        <text>
+            document.addEventListener("DOMContentLoaded", function () {
+                showToast("info", "@infoMessage");
+            });
+        </text>
+    }
+    @if (!string.IsNullOrEmpty(successMessage))
+    {
+        <text>
+            document.addEventListener("DOMContentLoaded", function () {
+                showToast("success", "@successMessage");
+            });
+        </text>
+    }
+</script>

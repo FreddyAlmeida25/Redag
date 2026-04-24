@@ -1,0 +1,26 @@
+﻿@model Redag.Models.Inicio
+
+<section class="bd-whychoose-area section-space">
+    <div class="container">
+        <div class="row g-5 align-items-xl-center">
+            <div class="col-xl-5 col-lg-5 order-1 order-lg-0 wow bdFadeInLeft" data-wow-delay=".3s">
+                <div class="section-title-wrapper anim-wrapper mb-20 animation-style-3">
+                    <span class="section-subtitle uppercase">
+                        <i class="icon-home"></i>
+                        ¿Por qué elegirnos?
+                    </span>
+                    <h2 class="section-title title-animation">
+                        @Model.TituloPorqueElegirnos
+                    </h2>
+                </div>
+                @Html.Raw(Model.DetallePorqueElegirnos)
+                
+            </div>
+            <div class="col-xl-7 col-lg-7 order-0 order-lg-1">
+                <div class="why-choose-thumb wow bdFadeInRight" data-wow-delay=".4s">
+                    <img src="@Model.ImagenPorque" alt="image" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,113 @@
+﻿@model Redag.Models.Inicio
+
+<!-- elements-breadcrumb start -->
+<section class="bd-breadcrumb-area p-relative fix">
+    <!-- breadcrumb background image -->
+    <div class="bd-breadcrumb-bg" data-background="/img/contactanos/banner.png"></div>
+    <div class="bd-breadcrumb-wrapper p-relative">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-10">
+                    <div class="bd-breadcrumb">
+                        <div class="bd-breadcrumb-content text-center" style="margin-top:100px;">
+                            <h1 class="bd-breadcrumb-title">Nosotros</h1>
+                            <div class="bd-breadcrumb-list">
+                                <span><a href="/"><i class="icon-home"></i>Inicio</a></span>
+                                <span>Nosotros</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- elements-breadcrumb start -->
+<!-- about style 01 start -->
+<div class="elements-area section-space">
+    <!-- About area Start -->
+    <section class="bd-about-area p-relative">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-xxl-4 col-xl-4 col-lg-5">
+                    <div class="about-content style-one">
+                        <div class="section-title-wrapper anim-wrapper section-title-space animation-style-3">
+                            @* <span class="section-subtitle uppercase">
+                                <i class="icon-home"></i>
+                                Nosotros
+                            </span> *@
+                            <h2 class="section-title title-animation is-br-none">
+                                @Model.Nosotros.Titulo
+                            </h2>
+                        </div>
+                        <div class="about-tab">
+                            <div class="bd-tab">
+                                <ul class="nav nav-tabs" id="myTab1" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="datos-tab" data-bs-toggle="tab" data-bs-target="#datos-tab-pane" type="button" role="tab" aria-controls="datos-tab-pane" aria-selected="true">Nosotros</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="mision-tab" data-bs-toggle="tab" data-bs-target="#mision-tab-pane" type="button" role="tab" aria-controls="mision-tab-pane" aria-selected="false">Mision</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="vision-tab" data-bs-toggle="tab" data-bs-target="#vision-tab-pane" type="button" role="tab" aria-controls="vision-tab-pane" aria-selected="false">Vision</button>
+                                    </li>
+                                </ul>
+                                <div class="tab-content" id="myTabContent">
+                                    <div class="tab-pane fade show active" id="datos-tab-pane" role="tabpanel" aria-labelledby="datos-tab" tabindex="0">
+                                        <div class="about-tab-contnent">
+                                            <p class="description">
+                                                @Html.Raw(Model.Nosotros.Detalle)
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="mision-tab-pane" role="tabpanel" aria-labelledby="mision-tab" tabindex="0">
+                                        <div class="about-tab-contnent">
+                                            <p class="description">
+                                                 @Html.Raw(Model.Nosotros.Mision)
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="vision-tab-pane" role="tabpanel" aria-labelledby="vision-tab" tabindex="0">
+                                        <div class="about-tab-contnent">
+                                            <p class="description">
+                                                 @Html.Raw(Model.Nosotros.Vision)
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-8 col-xl-8 col-lg-7">
+                    <div class="about-thumb-wrap style-one">
+                        <div class="round-box-inner">
+                            <div class="round-box">
+                                <span class="round one"></span>
+                                <span class="round two"></span>
+                                <span class="round three"></span>
+                            </div>
+                            <div class="round-icon">
+                                <figure><img src="~/img/nosotros/house.png" alt="image"></figure>
+                            </div>
+                        </div>
+                        <div class="thumb-one">
+                            <figure> <img src="@Model.Nosotros.Imagen1" alt="image"></figure>
+                        </div>
+                        <div class="thumb-two-inner">
+                            <div class="thumb-two">
+                                <figure><img src="@Model.Nosotros.Imagen2" alt="image"></figure>
+                            </div>
+                            <div class="thumb-two">
+                                <figure> <img src="@Model.Nosotros.Imagen3" alt="image"></figure>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About area end -->
+</div>
+<!-- about style 01 end -->
