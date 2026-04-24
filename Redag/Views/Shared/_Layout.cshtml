@@ -1,4 +1,25 @@
 ﻿<!DOCTYPE html>
+@inject ApplicationDbContext DbContext
+@{
+    var layoutContactInfo = DbContext.Contactanos.FirstOrDefault() ?? new Contactanos();
+    var layoutPhone = string.IsNullOrWhiteSpace(layoutContactInfo.TelefonoPrincipal)
+        ? "+123456789"
+        : layoutContactInfo.TelefonoPrincipal;
+    var layoutEmail = !string.IsNullOrWhiteSpace(layoutContactInfo.EmailPrincipal)
+        ? layoutContactInfo.EmailPrincipal
+        : !string.IsNullOrWhiteSpace(layoutContactInfo.EmailSecundario)
+            ? layoutContactInfo.EmailSecundario
+            : "support@redag.com.ec";
+    var layoutAddress = string.IsNullOrWhiteSpace(layoutContactInfo.Direccion)
+        ? "123 Torre A"
+        : layoutContactInfo.Direccion;
+    var layoutMapUrl = string.IsNullOrWhiteSpace(layoutContactInfo.GoogleMapUrl)
+        ? "#"
+        : layoutContactInfo.GoogleMapUrl;
+    var layoutLogo = string.IsNullOrWhiteSpace(layoutContactInfo.Logo)
+        ? Url.Content("~/images/logo/logo-black.svg")
+        : layoutContactInfo.Logo;
+}
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -109,7 +130,7 @@
                     <div class="offcanvas-top d-flex justify-content-between align-items-center mb-25">
                         <div class="offcanvas-logo">
                             <a href="/">
-                                <img src="~/images/logo/logo-black.svg" alt="logo not found">
+                                <img src="@layoutLogo" alt="logo not found">
                             </a>
                         </div>
                         <div class="offcanvas-close">
@@ -139,28 +160,28 @@
                         <ul>
                             <li class="d-flex align-items-center gap-10">
                                 <div class="offcanvas-contact-icon">
-                                    <a target="_blank" href="#">
+                                    <a target="_blank" href="@layoutMapUrl">
                                         <i class="fal fa-map-marker-alt"></i>
                                     </a>
                                 </div>
                                 <div class="offcanvas-contact-text">
-                                    <a target="_blank" href="#">123 Torre A</a>
+                                    <a target="_blank" href="@layoutMapUrl">@layoutAddress</a>
                                 </div>
                             </li>
                             <li class="d-flex align-items-center gap-10">
                                 <div class="offcanvas-contact-icon">
-                                    <a href="tel:+123456789"><i class="far fa-phone"></i></a>
+                                    <a href="tel:@layoutPhone"><i class="far fa-phone"></i></a>
                                 </div>
                                 <div class="offcanvas-contact-text">
-                                    <a href="tel:+123456789">+123456789</a>
+                                    <a href="tel:@layoutPhone">@layoutPhone</a>
                                 </div>
                             </li>
                             <li class="d-flex align-items-center gap-10">
                                 <div class="offcanvas-contact-icon">
-                                    <a href="mailto:support@redag.com.ec"><i class="fal fa-envelope"></i></a>
+                                    <a href="mailto:@layoutEmail"><i class="fal fa-envelope"></i></a>
                                 </div>
                                 <div class="offcanvas-contact-text">
-                                    <a href="mailto:support@redag.com.ec">support@redag.com</a>
+                                    <a href="mailto:@layoutEmail">@layoutEmail</a>
                                 </div>
                             </li>
                         </ul>
@@ -190,7 +211,7 @@
     <!-- Offcanvas area start -->
     <!-- Header area start -->
     <header>
-        @Html.Partial("Menu/_Additional.cshtml")
+        @Html.Partial("Menu/_Additional.cshtml", layoutContactInfo)
     </header>
     <!-- Header area end -->
     <!-- Body main wrapper start -->

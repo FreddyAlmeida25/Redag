@@ -6580,11 +6580,31 @@ input:checked + .switch:before {
   display: none;
 }
 
-.header-right.style-three .inner-content {
+.header-right.style-three {
   display: flex;
   align-items: center;
-  gap: 30px;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.header-right.style-three .header-info {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: 0;
+}
+.header-right.style-three .inner-content {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) auto auto;
+  align-items: center;
+  justify-content: end;
+  justify-items: end;
+  column-gap: 24px;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
   transition: all 0.8s ease-in-out;
+  text-align: right;
 }
 .header-right.style-three .inner-content a {
   line-height: 24px;
@@ -6594,16 +6614,29 @@ input:checked + .switch:before {
   color: var(--bd-white);
   font-size: 14px;
   margin-bottom: 0;
+  margin-left: auto;
+  max-width: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-align: right;
 }
 .header-right.style-three .inner-content .address:hover {
   color: var(--bd-primary);
 }
 .header-right.style-three .inner-content .schedule {
   font-size: 14px;
+  white-space: nowrap;
+  text-align: right;
 }
 .header-right.style-three .inner-content .schedule p {
   color: rgba(255, 255, 255, 0.7);
   margin: 0;
+}
+.header-right.style-three .inner-content .contact {
+  white-space: nowrap;
+  text-align: right;
 }
 .header-right.style-three .inner-content .contact .contact-number,
 .header-right.style-three .inner-content .contact .email {

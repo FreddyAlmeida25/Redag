@@ -1,32 +1,272 @@
 ﻿@*
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
+@model Redag.Models.Contactanos
+
 @{
+    var logo = string.IsNullOrWhiteSpace(Model?.Logo)
+        ? Url.Content("~/img/logo2.png")
+        : Model.Logo;
+    var addressLine = string.IsNullOrWhiteSpace(Model?.Direccion)
+        ? "Edificio Sky Building"
+        : Model.Direccion;
+    var locationLine = "Guayaquil, Ecuador";
+    if (!string.IsNullOrWhiteSpace(Model?.Ciudad) && !string.IsNullOrWhiteSpace(Model?.Pais))
+    {
+        locationLine = $"{Model.Ciudad}, {Model.Pais}";
+    }
+    else if (!string.IsNullOrWhiteSpace(Model?.Ciudad))
+    {
+        locationLine = Model.Ciudad;
+    }
+    else if (!string.IsNullOrWhiteSpace(Model?.Pais))
+    {
+        locationLine = Model.Pais;
+    }
+    var fullAddress = string.Join(", ", new[] { addressLine, locationLine }
+        .Where(part => !string.IsNullOrWhiteSpace(part))
+        .Select(part => part.Trim().TrimEnd(',')));
+
+    var phone = string.IsNullOrWhiteSpace(Model?.TelefonoPrincipal)
+        ? "+593 4 6033200"
+        : Model.TelefonoPrincipal;
+    var email = !string.IsNullOrWhiteSpace(Model?.EmailPrincipal)
+        ? Model.EmailPrincipal
+        : !string.IsNullOrWhiteSpace(Model?.EmailSecundario)
+            ? Model.EmailSecundario
+            : "redag.ec@hotmail.com";
+    var mapUrl = string.IsNullOrWhiteSpace(Model?.GoogleMapUrl)
+        ? "#"
+        : Model.GoogleMapUrl;
+
+    var orderedDays = new[] { "Lun", "Mar", "Mie", "Jue", "Vie", "Sab", "Dom" };
+
+    string NormalizeDayText(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return string.Empty;
+        }
+
+        var normalized = value.ToLowerInvariant().Normalize(System.Text.NormalizationForm.FormD);
+        var builder = new System.Text.StringBuilder();
+
+        foreach (var character in normalized)
+        {
+            var category = System.Globalization.CharUnicodeInfo.GetUnicodeCategory(character);
+            if (category == System.Globalization.UnicodeCategory.NonSpacingMark)
+            {
+                continue;
+            }
+
+            builder.Append(character switch
+            {
+                '.' or ',' or ';' or ':' or '(' or ')' or '/' => ' ',
+                _ => character
+            });
+        }
+
+        return builder.ToString().Replace("-", " - ");
+    }
+
+    string? GetDayToken(string token)
+    {
+        return token switch
+        {
+            "lun" or "lunes" => "Lun",
+            "mar" or "martes" => "Mar",
+            "mie" or "miercoles" or "miércoles" => "Mie",
+            "jue" or "jueves" => "Jue",
+            "vie" or "viernes" => "Vie",
+            "sab" or "sabado" or "sábado" => "Sab",
+            "dom" or "domingo" => "Dom",
+            _ => null
+        };
+    }
+
+    IEnumerable<string> ExpandDayRange(string startDay, string endDay)
+    {
+        var startIndex = Array.IndexOf(orderedDays, startDay);
+        var endIndex = Array.IndexOf(orderedDays, endDay);
+
+        if (startIndex < 0 || endIndex < 0)
+        {
+            yield break;
+        }
+
+        if (startIndex <= endIndex)
+        {
+            for (var index = startIndex; index <= endIndex; index++)
+            {
+                yield return orderedDays[index];
+            }
+
+            yield break;
+        }
+
+        for (var index = startIndex; index < orderedDays.Length; index++)
+        {
+            yield return orderedDays[index];
+        }
+
+        for (var index = 0; index <= endIndex; index++)
+        {
+            yield return orderedDays[index];
+        }
+    }
+
+    List<string> ExtractOpenDays(string scheduleLine)
+    {
+        var daySection = scheduleLine.Split(':', 2)[0];
+        var tokens = NormalizeDayText(daySection)
+            .Split(' ', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        var days = new List<string>();
+
+        for (var index = 0; index < tokens.Length; index++)
+        {
+            var currentDay = GetDayToken(tokens[index]);
+            if (currentDay == null)
+            {
+                continue;
+            }
+
+            if (index + 2 < tokens.Length && (tokens[index + 1] == "a" || tokens[index + 1] == "-"))
+            {
+                var endDay = GetDayToken(tokens[index + 2]);
+                if (endDay != null)
+                {
+                    days.AddRange(ExpandDayRange(currentDay, endDay));
+                    index += 2;
+                    continue;
+                }
+            }
+
+            days.Add(currentDay);
+        }
+
+        return days
+            .Distinct()
+            .ToList();
+    }
+
+    string JoinDayParts(IReadOnlyList<string> parts)
+    {
+        return parts.Count switch
+        {
+            0 => string.Empty,
+            1 => parts[0],
+            2 => $"{parts[0]} y {parts[1]}",
+            _ => $"{string.Join(", ", parts.Take(parts.Count - 1))} y {parts[^1]}"
+        };
+    }
+
+    string FormatDayGroup(int startIndex, int endIndex)
+    {
+        if (startIndex == endIndex)
+        {
+            return orderedDays[startIndex];
+        }
+
+        if (endIndex == startIndex + 1)
+        {
+            return $"{orderedDays[startIndex]} y {orderedDays[endIndex]}";
+        }
+
+        return $"{orderedDays[startIndex]} a {orderedDays[endIndex]}";
+    }
+
+    string FormatClosedDays(IEnumerable<string> days)
+    {
+        var dayIndexes = days
+            .Select(day => Array.IndexOf(orderedDays, day))
+            .Where(index => index >= 0)
+            .Distinct()
+            .OrderBy(index => index)
+            .ToList();
+
+        if (dayIndexes.Count == 0)
+        {
+            return string.Empty;
+        }
+
+        var parts = new List<string>();
+        var rangeStart = dayIndexes[0];
+        var rangeEnd = dayIndexes[0];
+
+        for (var index = 1; index < dayIndexes.Count; index++)
+        {
+            if (dayIndexes[index] == rangeEnd + 1)
+            {
+                rangeEnd = dayIndexes[index];
+                continue;
+            }
+
+            parts.Add(FormatDayGroup(rangeStart, rangeEnd));
+            rangeStart = dayIndexes[index];
+            rangeEnd = dayIndexes[index];
+        }
+
+        parts.Add(FormatDayGroup(rangeStart, rangeEnd));
+        return JoinDayParts(parts);
+    }
+
+    var scheduleLines = new[] { "Lun a Vie: 8:00 - 17:00", "Cerrado Sab y Dom" };
+    if (!string.IsNullOrWhiteSpace(Model?.HorarioAtencion))
+    {
+        var rawScheduleLines = Model.HorarioAtencion
+            .Split('|', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+            .ToList();
+
+        var hasClosedLine = rawScheduleLines.Any(line => NormalizeDayText(line).StartsWith("cerrado"));
+        var openDays = new HashSet<string>();
+
+        foreach (var rawLine in rawScheduleLines.Where(line => !NormalizeDayText(line).StartsWith("cerrado")))
+        {
+            foreach (var day in ExtractOpenDays(rawLine))
+            {
+                openDays.Add(day);
+            }
+        }
+
+        if (!hasClosedLine && openDays.Count > 0 && openDays.Count < orderedDays.Length)
+        {
+            var closedDays = orderedDays
+                .Where(day => !openDays.Contains(day))
+                .ToList();
+
+            var closedDaysLabel = FormatClosedDays(closedDays);
+            if (!string.IsNullOrWhiteSpace(closedDaysLabel))
+            {
+                rawScheduleLines.Add($"Cerrado {closedDaysLabel}");
+            }
+        }
+
+        scheduleLines = rawScheduleLines.ToArray();
+    }
 }
 <div class="header-area header-style-three header-transparent" id="header-sticky">
     <div class="header-inner">
         <div class="header-logo">
             <a href="/Home">
                 @* <img class="logo-white" src="~/images/logo/logo-white.svg" alt="logo not found"> *@
-                <img class="logo-white" src="~/img/logo2.png" alt="logo not found" />
+                <img class="logo-white" src="@logo" alt="logo not found" />
             </a>
         </div>
         <div class="header-right style-three">
             <div class="header-info d-none d-xl-block">
                 <div class="inner-content">
-                    <a href="#" class="address">
-                        @* Av. de las Americas y Calle pública, *@ 
-                        Edificio Sky Building, 
-                        @* 6to. Piso, oficina 622, *@<br>
-                        Guayaquil, Ecuador
+                    <a href="@mapUrl" class="address" title="@fullAddress">
+                        @fullAddress
                     </a>
                     <div class="schedule">
-                        <p>Lun a Vie: 8:00 - 17:00</p>
-                        <p>Cerrado Sab y Dom</p>
+                        @foreach (var scheduleLine in scheduleLines)
+                        {
+                            <p>@scheduleLine</p>
+                        }
                     </div>
                     <div class="contact">
-                        <a href="tel:+593 4 6033200" class="contact-number">+593 4 6033200</a>
-                        <a href="mailto:redag.ec@hotmail.com" class="email">redag.ec@hotmail.com</a>
+                        <a href="tel:@phone" class="contact-number">@phone</a>
+                        <a href="mailto:@email" class="email">@email</a>
                     </div>
                 </div>
             </div>
@@ -53,7 +293,7 @@
         <div class="header-menu">
             <div class="header-logo">
                 @* <a href="#"><img src="~/images/logo/logo-black.svg" alt="Logo"></a> *@
-                <a href="#"><img src="~/img/logo2.png" alt="Logo"></a>
+                <a href="#"><img src="@logo" alt="Logo"></a>
             </div>
             <nav class="bd-main-menu menu-is-white" id="mobile-menu">
                 <ul>
