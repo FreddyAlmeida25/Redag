@@ -1,21 +1,31 @@
-using Microsoft.EntityFrameworkCore;
+ï»¿using Microsoft.EntityFrameworkCore;
 using Redag;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(connectionString) ||
+    connectionString.Contains("YOUR_SERVER", StringComparison.OrdinalIgnoreCase))
+{
+    throw new InvalidOperationException(
+        "DefaultConnection is not configured. Set it in appsettings.Local.json or via ConnectionStrings__DefaultConnection.");
+}
+
 // Add services to the container
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(connectionString));
 
 builder.Services.AddAuthentication("MyCookieAuth")
     .AddCookie("MyCookieAuth", options =>
     {
-        options.LoginPath = "/Login"; // Redirige aquí si no ha iniciado sesión
+        options.LoginPath = "/Login"; // Redirige aquÃ­ si no ha iniciado sesiÃ³n
     });
 
 builder.Services.AddAuthorization(options =>
@@ -92,3 +102,4 @@ WHERE referenced_object_id IN (OBJECT_ID('dbo.Propiedades'), OBJECT_ID('dbo.Proy
 
 EXEC sp_executesql @sql;
  */
+
